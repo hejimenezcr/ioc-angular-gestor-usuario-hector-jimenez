@@ -1,74 +1,50 @@
-<!-- Enllaç de salt directament al contingut principal per a accessibilitat -->
-<a href="#contingut-principal" class="skip-link">Saltar al contingut principal</a>
-
 <header class="capcalera-principal">
-  <h1>Gestor d'Usuaris</h1>
-  <p>Sistema de gestió de perfils, rols i permisos</p>
+  <h1>Gestor d'Usuaris (EAC3 - RA3)</h1>
+  <p>Sistema integrat amb HttpClient, RxJS switchMap, Signals i Formularis Reactius</p>
 </header>
 
 <main id="contingut-principal" class="layout-principal">
-  <!-- Zona de Filtres de Cerca -->
-  <section class="zona-filtres" aria-label="Filtres del catàleg d'usuaris">
-    <app-barra-filtres-usuari (filtresCanviats)="actualitzaFiltres($event)" />
-  </section>
-
-  <!-- Control de Flux i Estats de la Interfície -->
-  @if (estat() === 'carregant') {
-    <section class="estat-carregant" aria-live="polite" aria-busy="true">
-      <div class="spinner" aria-hidden="true"></div>
-      <p>Carregant dades dels usuaris...</p>
-    </section>
-  } @else {
-    <section class="resultats" aria-label="Resultats de la cerca">
-      <h2>
-        Llistat d'Usuaris
-        <!-- Comptador dinàmic de resultats -->
-        <span class="comptador" aria-live="polite">
-          {{ usuarisFiltrats.length }} de {{ usuaris.length }}
-        </span>
-      </h2>
-
-      @if (filtresActuals.text || filtresActuals.rol !== 'Tots') {
-        <p class="info-filtres">
-          Filtres actius:
-          @if (filtresActuals.text) { text «{{ filtresActuals.text }}» }
-          @if (filtresActuals.rol !== 'Tots') { rol «{{ filtresActuals.rol }}» }
-        </p>
-      }
-
-      @if (usuarisFiltrats.length > 0) {
-        <app-llista-usuaris
-          [usuaris]="usuarisFiltrats"
-          [usuariSeleccionatId]="usuariSeleccionat?.id"
-          (selecciona)="seleccionaUsuari($event)"
-        />
-      } @else {
-        <div class="missatge-buit" role="status">
-          <p>No s'ha trobat cap usuari que coincideixi amb els filtres.</p>
-        </div>
-      }
+  <!-- BANNER D'ERROR I BOTÓ REINTENTAR -->
+  @if (usuariService.estat().estat === 'error') {
+    <section class="banner-error" role="alert" aria-live="assertive">
+      <h2>❌ Error en la comunicació amb el servidor</h2>
+      <p>{{ usuariService.estat().error }}</p>
+      <button type="button" (click)="usuariService.reintentar()" class="btn-reintentar">
+        🔄 Reintentar petició
+      </button>
     </section>
   }
 
-  <!-- Panell de Detall de l'Usuari Seleccionat -->
-  <aside class="panell-detall" aria-live="polite" aria-label="Detall de l'usuari seleccionat">
-    <h2>Detall de l'Usuari</h2>
+  <!-- FORMULARI REACTIU -->
+  <section class="zona-filtres">
+    <app-formulari-usuari />
+    <app-barra-filtres-usuari (filtresCanviats)="actualitzaFiltres($event)" />
+  </section>
 
-    @if (usuariSeleccionat) {
-      <div class="contingut-detall">
-        <h3>{{ usuariSeleccionat.nom }}</h3>
-        <p><strong>Email:</strong> {{ usuariSeleccionat.email }}</p>
-        <p><strong>Rol:</strong> {{ usuariSeleccionat.rol }}</p>
-        <p><strong>Data d'alta:</strong> {{ usuariSeleccionat.dataAlta | date:'dd/MM/yyyy' }}</p>
-        <p><strong>Puntuació:</strong> {{ usuariSeleccionat.puntuacio }}/100</p>
-        <p><strong>Estat:</strong> {{ usuariSeleccionat.actiu ? 'Actiu' : 'Inactiu' }}</p>
-        <p><strong>Biografia:</strong> {{ usuariSeleccionat.descripcio }}</p>
-        <button type="button" (click)="tancaDetall()">Tanca el detall</button>
-      </div>
-    } @else {
-      <p>Seleccioneu un usuari de la llista per veure el seu detall complet.</p>
-    }
-  </aside>
+  <!-- ESTAT CARREGANT -->
+  @if (usuariService.estat().estat === 'carregant') {
+    <section class="estat-carregant" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Carregant dades des de l'API REST...</p>
+    </section>
+  }
+
+  <!-- ESTAT ÈXIT -->
+  @if (usuariService.estat().estat === 'exit') {
+    <section class="resultats">
+      <h2>
+        Llistat d'Usuaris
+        <span class="comptador">{{ usuariService.estat().usuaris.length }} resultats</span>
+      </h2>
+
+      <app-llista-usuaris
+        [usuaris]="usuariService.estat().usuaris"
+        [usuariSeleccionatId]="usuariSeleccionat?.id"
+        (selecciona)="seleccionaUsuari($event)"
+      />
+    </section>
+  }
+
+  <!-- PANELL DE DETALL -->
+  <app-detall-usuari [usuari]="usuariSeleccionat" (tancar)="tancaDetall()" />
 </main>
-
-<router-outlet />

@@ -2,8 +2,9 @@
 export type RolUsuari = 'Administrador' | 'Desenvolupador' | 'Dissenyador' | 'Gestor' | 'Analista' | 'Tots';
 
 // Interfaz principal que representa la estructura de un usuario en el sistema
+// Model Intern
 export interface Usuari {
-  id: number;                          // Identificador unico
+  id: string;                          // Identificador unico
   nom: string;                         // Nombre completo del usuario
   email: string;                       // Correo electronico
   rol: RolUsuari;                      // Rol / Categoria dentro del sistema
@@ -14,4 +15,32 @@ export interface Usuari {
   descripcio?: string;                 // Biografia o descripcion breve
 }
 
-export type EstatLlista = 'carregant' | 'buit' | 'error' | 'disponible';
+// Model API REST
+export interface UsuariApiResponse {
+  id: string;
+  nom?: string;
+  name?: string;
+  email: string;
+  rol?: string;
+  dataAlta?: string;
+  puntuacio?: number;
+  destacat?: boolean;
+  actiu?: boolean;
+  descripcio?: string;
+}
+
+export type EstatServei = 'inicial' | 'carregant' | 'exit' | 'error';
+
+export interface EstatUsuaris {
+  estat: EstatServei;
+  usuaris: Usuari[];
+  error?: string;
+}
+
+export interface NouUsuari {
+  nom: string;
+  email: string;
+  rol: RolUsuari;
+  puntuacio: number;
+  descripcio?: string;
+}

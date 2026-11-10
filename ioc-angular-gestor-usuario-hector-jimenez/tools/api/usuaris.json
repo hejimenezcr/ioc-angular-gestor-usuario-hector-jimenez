@@ -1,0 +1,119 @@
+{
+  "usuaris": [
+    {
+      "id": "usr-001",
+      "nom": "Héctor Jiménez",
+      "email": "hector@example.com",
+      "rol": "Administrador",
+      "dataAlta": "2026-01-15",
+      "puntuacio": 98,
+      "destacat": true,
+      "actiu": true,
+      "descripcio": "Administrador principal del sistema."
+    },
+    {
+      "id": "usr-002",
+      "nom": "Laura Gómez",
+      "email": "laura.gomez@example.com",
+      "rol": "Desenvolupador",
+      "dataAlta": "2026-02-01",
+      "puntuacio": 85,
+      "destacat": false,
+      "actiu": true,
+      "descripcio": "Frontend Angular."
+    },
+    {
+      "id": "usr-003",
+      "nom": "Marc Vila",
+      "email": "marc.vila@example.com",
+      "rol": "Dissenyador",
+      "dataAlta": "2026-02-10",
+      "puntuacio": 90,
+      "destacat": true,
+      "actiu": true,
+      "descripcio": "Disseny UI/UX i accessibilitat."
+    },
+    {
+      "id": "usr-004",
+      "nom": "Anna Soler",
+      "email": "anna.soler@example.com",
+      "rol": "Gestor",
+      "dataAlta": "2026-03-05",
+      "puntuacio": 78,
+      "destacat": false,
+      "actiu": true,
+      "descripcio": "Gestora de projectes."
+    },
+    {
+      "id": "usr-005",
+      "nom": "Jordi Serra",
+      "email": "jordi.serra@example.com",
+      "rol": "Analista",
+      "dataAlta": "2026-03-12",
+      "puntuacio": 92,
+      "destacat": true,
+      "actiu": true,
+      "descripcio": "Analista de dades."
+    },
+    {
+      "id": "usr-006",
+      "nom": "Marta Roca",
+      "email": "marta.roca@example.com",
+      "rol": "Desenvolupador",
+      "dataAlta": "2026-04-02",
+      "puntuacio": 88,
+      "destacat": false,
+      "actiu": true,
+      "descripcio": "Desenvolupadora Backend."
+    },
+    {
+      "id": "usr-007",
+      "nom": "Pau Claris",
+      "email": "pau.claris@example.com",
+      "rol": "Gestor",
+      "dataAlta": "2026-04-20",
+      "puntuacio": 70,
+      "destacat": false,
+      "actiu": false,
+      "descripcio": "Coordinador d'operacions."
+    },
+    {
+      "id": "usr-008",
+      "nom": "Elena Noguera",
+      "email": "elena.noguera@example.com",
+      "rol": "Dissenyador",
+      "dataAlta": "2026-05-11",
+      "puntuacio": 95,
+      "destacat": true,
+      "actiu": true,
+      "descripcio": "Especialista CSS."
+    },
+    {
+      "id": "usr-009",
+      "nom": "Sergi Vidal",
+      "email": "sergi.vidal@example.com",
+      "rol": "Analista",
+      "dataAlta": "2026-05-25",
+      "puntuacio": 82,
+      "destacat": false,
+      "actiu": true,
+      "descripcio": "Ciberseguretat."
+    },
+    {
+      "id": "usr-010",
+      "nom": "Clara Martí",
+      "email": "clara.marti@example.com",
+      "rol": "Administrador",
+      "dataAlta": "2026-06-01",
+      "puntuacio": 91,
+      "destacat": true,
+      "actiu": true,
+      "descripcio": "Supervisora d'accessos."
+    }
+  ],
+  "emailsExistents": [
+    "hector@example.com",
+    "laura.gomez@example.com",
+    "admin@example.com"
+  ]
+}
