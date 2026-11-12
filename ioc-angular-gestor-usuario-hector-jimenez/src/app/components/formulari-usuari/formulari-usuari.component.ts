@@ -61,4 +61,10 @@ export class FormulariUsuariComponent {
       error: () => this.enviant.set(false)
     });
   }
+
+  // A formulari-usuari.component.ts:
+  buidarHistorial(): void {
+    this.historialService.netejar();
+    this.formulari.controls.terme.reset('');
+  }
 }

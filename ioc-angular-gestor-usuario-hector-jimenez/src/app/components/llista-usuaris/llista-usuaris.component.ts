@@ -11,7 +11,7 @@ import { TargetaUsuariComponent } from '../targeta-usuari/targeta-usuari.compone
 })
 export class LlistaUsuarisComponent {
   @Input({ required: true }) usuaris: Usuari[] = [];
-  @Input() usuariSeleccionatId?: number;
+  @Input() usuariSeleccionatId?: string;
   @Output() selecciona = new EventEmitter<Usuari>();
 
   propagaSeleccio(usuari: Usuari): void {

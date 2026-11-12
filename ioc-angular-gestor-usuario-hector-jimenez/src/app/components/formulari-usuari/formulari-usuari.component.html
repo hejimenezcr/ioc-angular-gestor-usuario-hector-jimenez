@@ -7,11 +7,13 @@
       <label for="terme">Terme de cerca (mínim 3 caràcters):</label>
       <input id="terme" type="text" formControlName="terme" placeholder="Escriu nom o email..." />
       
-      @if (formulari.controls.terme.errors?.['minlength']) {
-        <span class="error" role="alert">Mínim 3 caràcters requerits.</span>
-      }
-      @if (formulari.controls.terme.errors?.['paraulaProhibida']) {
-        <span class="error" role="alert">El terme no pot contenir "admin".</span>
+      @if (formulari.controls.terme.invalid && (formulari.controls.terme.dirty || formulari.controls.terme.touched)) {
+        @if (formulari.controls.terme.errors?.['minlength']) {
+          <span class="error" role="alert">Mínim 3 caràcters requerits.</span>
+        }
+        @if (formulari.controls.terme.errors?.['paraulaProhibida']) {
+          <span class="error" role="alert">El terme no pot contenir "admin".</span>
+        }
       }
     </div>
 
@@ -28,7 +30,7 @@
         @for (item of historialService.historial(); track item) {
           <button type="button" class="xip" (click)="reutilitzarCerca(item)">🔍 {{ item }}</button>
         }
-        <button type="button" class="btn-netejar" (click)="historialService.netejar()">Buidar</button>
+        <button type="button" class="btn-netejar" (click)="historialService.netejar()">Netejar historial</button>
       </div>
     </div>
   }

@@ -21,7 +21,11 @@ export class HistorialCerquesService {
 
   netejar(): void {
     this._historial.set([]);
-    this.desarStorage([]);
+    try {
+      localStorage.removeItem(this.CLAU_STORAGE);
+    } catch (e) {
+      console.warn('No s\'ha pogut netejar el localStorage', e);
+    }
   }
 
   private carregarHistorial(): string[] {

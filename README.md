@@ -2,25 +2,27 @@
 
 <h1 align="center">Gestor d'usuaris</h1>
 
-<p align="center">
-  <b>Aquest repositori conté un sistema de gestió d'usuaris dissenyat per administrar el registre, l'autenticació i el control de rols de manera eficient. Aquesta aplicació per a la visualització, cerca i gestió d'usuaris amb filtres per rol i cerca per nom/email, comptador dinàmic i panell de detall seleccionat.</b>
+<p align="justify">
+  <b>Aquest repositori conté un sistema de gestió d'usuaris dissenyat per administrar el registre, la visualització i el control de rols de manera eficient. L'aplicació permet la consulta, cerca i gestió d'usuaris amb filtres combinats per rol i cerca reactiva per nom o correu electrònic, comptador dinàmic de resultats i un panell lateral de detall seleccionat.
+  <br />
+  Amb la integració l'aplicació es connecta a una API REST local (<code>json-server</code>) mitjançant <code>HttpClient</code>, normalitza les dades externes a través d'un adaptador propi i gestiona de manera reactiva (amb Signals i RxJS <code>switchMap</code>) els estats de càrrega, èxit i error amb opció de reintentar. A més, incorpora formularis reactius avançats per donar d'alta nous usuaris (peticions <code>POST</code>) amb validacions síncrones i validació asíncrona de disponibilitat d'email, així com un historial de cerques persistent emmagatzemat a <code>localStorage</code>.</b>
 </p>
 
 ------------------------------------------------------
 
 ## 📑 Índex de Continguts
 
-* [1. Sobre el Projecte](#1-sobre-el-projecte)
-* [2. Requisits del Sistema](#2-requisits-del-sistema)
-* [3. Scripts Disponibles](#3-scripts-disponibles)
-* [4. Guia d'Instal·lació](#4-guia-dinstal·lació)
-* [4.1. Branch ra1-setup](#4-1-branch-ra1-setup)
-* [4.2. Branch ra2-components](#4-2-branch-ra2-components)
-* [4.3. Branch ra3-serveis](#4-3-branch-ra3-serveis)
-* [4.4. Branch ra4-navegacio](#4-4-branch-ra4-navegacio)
-* [5. Estructura del Projecte](#5-estructura-del-projecte)
-* [6. Tecnologies Utilitzades](#6-tecnologies-utilitzades)
-* [7. Autors i Llicència](#7-autors-i-llicència)
+- [1. Sobre el Projecte](#1-sobre-el-projecte)
+- [2. Requisits del Sistema](#2-requisits-del-sistema)
+- [3. Scripts Disponibles](#3-scripts-disponibles)
+- [4. Guia d'Instal·lació](#4-guia-dinstallació)
+  - [4.1. Branch ra1-setup](#41-branch-ra1-setup)
+  - [4.2. Branch ra2-components](#42-branch-ra2-components)
+  - [4.3. Branch ra3-serveis](#43-branch-ra3-serveis)
+  - [4.4. Branch ra4-navegacio](#44-branch-ra4-navegacio)
+- [5. Estructura del Projecte](#5-estructura-del-projecte)
+- [6. Tecnologies Utilitzades](#6-tecnologies-utilitzades)
+- [7. Autors i Llicència](#7-autors-i-llicència)
 
 ------------------------------------------------------
 
@@ -31,6 +33,11 @@ Aquest projecte ha estat creat com a part del mòdul de desenvolupament web. L'o
 
 **ra2-components**
 Aquest repositori conté un sistema de gestió d'usuaris dissenyat per administrar el registre, l'autenticació i el control de rols de manera eficient. Aquesta aplicació per a la visualització, cerca i gestió d'usuaris amb filtres per rol i cerca per nom/email, comptador dinàmic i panell de detall seleccionat.
+
+**ra3-serveis**
+En aquesta branca s'ha integrat l'aplicació amb serveis externs mitjançant `HttpClient` i una API local simulada amb `json-server`. S'han separat els models de resposta d'API i els models interns mitjançant un adaptador normalitzador, i s'ha implementat un servei centralitzat amb peticions `GET` i `POST`, gestió reactiva d'estats (`carregant`, `exit` i `error` amb opció de reintent) mitjançant Signals i fluxos de cerca amb RxJS switchMap. A més, s'han incorporat formularis reactius amb validacions síncrones i asíncrones (amb debounce) i persistència de l'historial de cerques a `localStorage`.
+
+**ra4-navegacio**
 
 ------------------------------------------------------
 
@@ -1441,7 +1448,7 @@ git log --oneline --decorate --max-count=5
 
 ### 4.3. Branch ra3-serveis
 
-1. Crearem el fitxer `usuaris.json`.
+1. Crearem el fitxer `usuaris.json`, per substituir el fitxer de dades mock.
 
 ```bash
 # tools/api/usuaris.json
@@ -1466,7 +1473,7 @@ git log --oneline --decorate --max-count=5
 }
 ```
 
-2. Crearem el fitxer `environment.ts`.
+2. Crearem el fitxer `environment.ts`, per poder verificar el correcte funcionament.
 
 ```bash
 # src/environments/environment.ts
@@ -1476,7 +1483,7 @@ export const environment = {
 };
 ```
 
-3. Modificarem el fitxer `usuari.model.ts`.
+3. Modificarem el fitxer `usuari.model.ts`, per poder tindre el Model d'API.
 
 ```bash
 # src/app/models/usuari.model.ts
@@ -1526,7 +1533,7 @@ export interface NouUsuari {
 }
 ```
 
-4. Crearem el fitxer `usuari.adaptador.ts`.
+4. Crearem el fitxer `usuari.adaptador.ts`, per poder tindre un control de les accions.
 
 ```bash
 # src/app/adaptadors/usuari.adaptador.ts
@@ -1569,7 +1576,7 @@ export function adaptarUsuarisApi(llista: UsuariApiResponse[]): Usuari[] {
 }
 ```
 
-5. Crearem el fitxer `comuns.validators.ts`.
+5. Crearem el fitxer `comuns.validators.ts`, per poder els validadors personalitzats i asíncrons segons les necessitats.
 
 ```bash
 # src/app/validacions/comuns.validators.ts
@@ -1583,7 +1590,7 @@ export function senseParaula(paraula: string): ValidatorFn {
 }
 ```
 
-6. Crearem el fitxer `usuari.validators.ts`.
+6. Crearem el fitxer `usuari.validators.ts`, per poder els validadors personalitzats i asíncrons segons les necessitats.
 
 ```bash
 # src/app/validacions/usuari.validators.ts
@@ -1609,7 +1616,7 @@ export function emailDisponible(http: HttpClient, apiUrl: string): AsyncValidato
 }
 ```
 
-7. Crearem el fitxer `index.ts`.
+7. Crearem el fitxer `index.ts`, per poder tindre les rutes dels fitxers d'on es guarden les validacions.
 
 ```bash
 # src/app/validacions/index.ts
@@ -1617,7 +1624,7 @@ export * from './comuns.validators';
 export * from './usuari.validators';
 ```
 
-8. Crearem el fitxer `historial-cerques.service.ts`.
+8. Crearem el fitxer `historial-cerques.service.ts`, per poder fer un Historial de cerques amb `localStorage`.
 
 ```bash
 # src/app/services/historial-cerques.service.ts
@@ -1667,7 +1674,7 @@ export class HistorialCerquesService {
 }
 ```
 
-9. Crearem el fitxer `usuari.service.ts`.
+9. Crearem el fitxer `usuari.service.ts`, per poder fer ús de "Servei HTTP" amb `Signals` i `switchMap`.
 
 ```bash
 # src/app/services/usuari.service.ts
@@ -1760,7 +1767,7 @@ export class UsuariService {
 }
 ```
 
-10. Crearem el component `formulari-usuari`.
+10. Crearem el component `formulari-usuari`, per poder crear "Formulari reactiu d'alta" i el "cerca avançada".
 
 ```bash
 # Subcomponent de formulari-usuari
@@ -1905,7 +1912,7 @@ export class FormulariUsuariComponent {
 </section>
 ```
 
-12. Crearem/Modificarem el fitxer `formulari-usuari.component.scss`.
+12. Modificarem el fitxer `formulari-usuari.component.scss`.
 
 ```bash
 # src/app/components/formulari-usuari/formulari-usuari.component.scss
@@ -1942,7 +1949,7 @@ export class FormulariUsuariComponent {
 }
 ```
 
-13. Crearem/Modificarem el fitxer `app.component.ts`.
+13. Modificarem el fitxer `app.component.ts`.
 
 ```bash
 # src/app/app.component.ts
@@ -2099,7 +2106,7 @@ export class AppComponent implements OnInit {
 @keyframes spin { to { transform: rotate(360deg); } }
 ```
 
-16. Modificarem el fitxer `app.config.ts`.
+16. Modificarem el fitxer `app.config.ts`, per poder fer ús de provideHttpClient haurem d'afegir la seva ubicació. 
 
 ```bash
 # src/app/app.config.ts
@@ -2117,7 +2124,7 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-17. Modificarem el fitxer `main.ts`.
+17. Modificarem el fitxer `main.ts`, pel funcionament de l'aplicatiu i reconegui la nova importació del nom aplicatiu i el pugui importar.
 
 ```bash
 # src/main.ts
@@ -2129,7 +2136,7 @@ bootstrapApplication(AppComponent, appConfig)
   .catch((err) => console.error(err));
 ```
 
-18. Crearem el fitxer `models.md`.
+18. Crearem el fitxer `models.md`, documentar les propietats i acciones que tindràs aquesta part.
 
 ```bash
 # docs/models.md
@@ -2151,7 +2158,7 @@ bootstrapApplication(AppComponent, appConfig)
 # | `puntuacio` | `puntuacio` | Conversió a número segur |
 ```
 
-19. Crearem el fitxer `serveis.md`.
+19. Crearem el fitxer `serveis.md`, documentar les propietats i acciones que tindràs aquesta part.
 
 ```bash
 # docs/serveis.md
@@ -2163,7 +2170,7 @@ bootstrapApplication(AppComponent, appConfig)
 # - **Signals**: Exposa l'estat (`estat`) amb 4 fases (`inicial`, `carregant`, `exit`, `error`).
 ```
 
-20. Crearem/Modificarem el fitxer `formularis.md`.
+20. Crearem/Modificarem el fitxer `formularis.md`, documentar les propietats i acciones que tindràs aquesta part.
 
 ```bash
 # docs/formularis.md
@@ -2175,89 +2182,69 @@ bootstrapApplication(AppComponent, appConfig)
 # - **Historial**: Desat a `localStorage` amb gestió de duplicats i `try/catch`.
 ```
 
+**Validar tot el Projecte**
 
-**AQUI tocar leer y hacer**
+Per poder fer ús l'API Mock `json-server` instal·larem amb la següent comanda.
 
-🚀 Com Validar tot el Projecte pas a pas
-1. Arrencar l'API Mock (json-server)
-Abre una terminal y ejecuta:
+```bash
+npm install -D json-server
+```
+
+Obrirem el fitxer package.json (ubicat a l'arrel del projecte), busca la secció `"scripts": { ... }` afegirem una línia amb el paràmetre `"api"`.
+
+```bash
+"scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "api": "json-server --watch tools/api/usuaris.json --port 4301"
+  },
+```
+
+Per provar les validacions asíncrones i la comunicació HTTP des del `ElementService` una de dues opcions per executar-ho.
+
+```bash
+npm run api
+```
+
+o
 
 ```bash
 npx json-server --watch tools/api/usuaris.json --port 4301
 ```
-(Fes una captura d'aquesta terminal per a l'Exercici 1).
 
-2. Arrencar Angular
-En una altra terminal executa:
+D'aquesta manera podrà respondre des la [API](http://localhost:4301/usuaris)
+
+Si és necessari actualitzarem els serveis del servidor.
+
+```bash
+npm install -g npm@12.2.2
+```
+
+Amb un altre terminal farem córrer l'aplicatiu.
 
 ```bash
 ng serve --open
 ```
-3. Validar la Cerca i l'Historial (Exercici 4):
 
-Escriu un terme de cerca (ex: `laura`) i prem "Cercar".
-
-Veuràs que apareix el xip a l'historial. Si refresques la pàgina, es manté (demostra `localStorage`). Fes una captura.
-
-4. Validar la Validació Asíncrona (Exercici 4):
-
-Al camp de nou email, escriu `hector@example.com`.
-
-Veuràs el missatge "⌛ Comprovant email..." (estat .pending) i posteriorment l'error d'email duplicat. Fes una captura.
-
-5. Validar el Banner d'Error i el Botó Reintentar (Exercici 5):
-
-Atura el servidor de `json-server` (Ctrl + C a la terminal de l'API).
-
-Prem el botó "Restablir" o fes una nova cerca.
-
-Apareixerà el banner vermell d'error explicant que no es pot connectar amb l'API. Fes una captura del banner amb el botó "Reintentar".
-
-Torna a arrancar `json-server` i prem el botó 🔄 Reintentar petició. La llista es recuperarà immediatament.
-
-6. Compilació i Tests Finals:
-
-Executa `npm run build` per verificar que compila sense errors.
-
-Executa `git log --oneline --decorate --max-count=5` per fer la captura de Git.
-
-**¿?¿?FIN**
-X. Crearem/Modificarem el fitxer `usuaris`.
+**Validació de les proves**
 
 ```bash
-# comen
-git
+npm test
 ```
 
-tiu `app.component.scss`.
+S'ha executat la suite de proves unitàries del projecte mitjançant l'entorn de proves d'Angular (Vitest). Els 7 fitxers de prova corresponents a l'aplicació principal (`AppComponent`) i a tots els components de la interfície (`BarraFiltresUsuariComponent`, `DetallUsuariComponent`, `EtiquetaRolComponent`, `FormulariUsuariComponent`, `LlistaUsuarisComponent` i `TargetaUsuariComponent`) s'han compilat i superat correctament (`7 passed`), verificant la correcta instanciació i renderització de cada component sense errors d'execució.
+
+**Validació de compilació per a producció**
 
 ```bash
-# comen
-git
+npm run build
 ```
-**AQUII EMPEZAS**
 
-Ara necessitem la part d'integració amb serveis externs i formularis avançats:
+S'ha executat la comanda `npm run build` per generar el paquet final de l'aplicació optimitzat per a producció (`dist/`). El compilador d'Angular i TypeScript ha processat tots els components, serveis, adaptadors, validadors i estils sense cap error (`Application bundle generation complete`), confirmant que el tipatge estricte, les dependències i l'empaquetat són completament funcionals i llestos per al desplegament.
 
-Fitxer de dades mock per a json-server (tools/api/usuaris.json).
-
-Model d'API i Adaptador (src/app/models/usuari.model.ts ampliat + src/app/adaptadors/usuari.adaptador.ts).
-
-Validadors personalitzats i asíncrons (src/app/validacions/).
-
-Servei HTTP amb Signals i switchMap (src/app/services/usuari.service.ts).
-
-Historial de cerques amb localStorage (src/app/services/historial-cerques.service.ts).
-
-Formulari reactiu d'alta / cerca avançada (src/app/components/formulari-usuari/).
-
-Documentació Markdown (docs/models.md, docs/serveis.md, docs/formularis.md i README.md).
-
-Iniciarem el servei per poder visualitzar el funcionament de l'aplicatiu.
-
-```bash
-ng serve --open
-```
 
 Pujar-lo a GIT les actualitzacions fetes al repositori
 
@@ -2335,21 +2322,21 @@ Actualizar estructura segons evolucioni el projecte
 
 ```text
 ioc-angular-gestor-usuario-hector-jimenez/
-├── .github/              # Workflow i accions de CI/CD
-├── public/                (recursos estàtics)
+├── .github/                                                 # Workflow i accions de CI/CD
+├── public/                                                  # (recursos estàtics)
 ├── tools/
 │     └── api/
-│          └── usuaris.json    # API Mock per a json-server (port 4301)
+│          └── usuaris.json                                  # API Mock per a json-server (port 4301)
 ├── docs/
-│     ├── formularis.md        # Documentació de Formularis Reactius
-│     ├── models.md            # Documentació de Models i Adaptadors
-│     └── serveis.md           # Documentació del Servei HTTP
-├── src/                  # Codi font de l'aplicació
+│     ├── formularis.md                                      # Documentació de Formularis Reactius
+│     ├── models.md                                          # Documentació de Models i Adaptadors
+│     └── serveis.md                                         # Documentació del Servei HTTP
+├── src/                                                     # Codi font de l'aplicació
 │   ├── environments/
-│   │      └── environment.ts     # Configuració de l'API URL
-│   ├── app/              # Components, serveis i mòduls
+│   │      └── environment.ts                                # Configuració de l'API URL
+│   ├── app/                                                 # Components, serveis i mòduls
 │   │   ├── adaptadors/
-│   │   │       └── usuari.adaptador.ts              # Adaptador de dades API -> Model intern
+│   │   │       └── usuari.adaptador.ts                      # Adaptador de dades API -> Model intern
 │   │   ├── components/
 │   │   │       ├── barra-filtres-usuari/
 │   │   │       │     ├── barra-filtres-usuari.component.ts
@@ -2363,7 +2350,7 @@ ioc-angular-gestor-usuario-hector-jimenez/
 │   │   │       │     ├── etiqueta-rol.component.ts
 │   │   │       │     ├── etiqueta-rol.component.html
 │   │   │       │     └── etiqueta-rol.component.scss
-│   │   │       ├── formulari-usuari/                # Formulari reactiu d'alta/cerca amb historial
+│   │   │       ├── formulari-usuari/                        # Formulari reactiu d'alta/cerca amb historial
 │   │   │       │     ├── formulari-usuari.component.ts
 │   │   │       │     ├── formulari-usuari.component.html
 │   │   │       │     └── formulari-usuari.component.scss
@@ -2376,30 +2363,30 @@ ioc-angular-gestor-usuario-hector-jimenez/
 │   │   │             ├── targeta-usuari.component.html
 │   │   │             └── targeta-usuari.component.scss
 │   │   ├── moks/
-│   │   │     └── dades-usuaris.mock    # Recull de dades
+│   │   │     └── dades-usuaris.mock                         # Recull de dades
 │   │   ├── services/
-│   │   │     ├── usuari.service.ts                # Servei HTTP amb Signals i RxJS switchMap
-│   │   │     └── historial-cerques.service.ts     # Servei de localStorage amb try/catch
+│   │   │     ├── usuari.service.ts                          # Servei HTTP amb Signals i RxJS switchMap
+│   │   │     └── historial-cerques.service.ts               # Servei de localStorage amb try/catch
 │   │   ├── models/
-│   │   │     └── usuaris.model.ts    # Interficies de l'usuari
+│   │   │     └── usuaris.model.ts                           # Interficies de l'usuari
 │   │   ├── validacions/
-│   │   │     ├── comuns.validators.ts             # Validadors síncrons reutilitzables
-│   │   │     ├── usuari.validators.ts            # Validadors síncrons i asíncrons
+│   │   │     ├── comuns.validators.ts                       # Validadors síncrons reutilitzables
+│   │   │     ├── usuari.validators.ts                       # Validadors síncrons i asíncrons
 │   │   │     └── index.ts
-│   │   ├── pages/         (preparatori, amb .gitkeep)
+│   │   ├── pages/                                           # (preparatori, amb .gitkeep)
 │   │   ├── app.component.ts
 │   │   ├── app.component.html
 │   │   ├── app.component.scss
 │   │   ├── app.routes.ts
 │   │   └── app.config.ts
-│   ├── index.html        # Fitxer HTML principal
+│   ├── index.html                                           # Fitxer HTML principal
 │   ├── main.ts
-│   └── styles.scss       # Estils globals
-├── angular.json          # Configuració de l'Angular CLI
-├── package.json          # Manifest de dependències i scripts
-├── tsconfig.json         # Configuració base de TypeScript
+│   └── styles.scss                                          # Estils globals
+├── angular.json                                             # Configuració de l'Angular CLI
+├── package.json                                             # Manifest de dependències i scripts
+├── tsconfig.json                                            # Configuració base de TypeScript
 ├── README.md
-└── .gitignore            # Fitxers exclosos de Git (node_modules, dist)
+└── .gitignore                                               # Fitxers exclosos de Git (node_modules, dist)
 ```
 
 ------------------------------------------------------

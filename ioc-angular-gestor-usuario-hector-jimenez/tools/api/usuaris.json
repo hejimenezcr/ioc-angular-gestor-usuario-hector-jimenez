@@ -2,7 +2,7 @@
   "usuaris": [
     {
       "id": "usr-001",
-      "nom": "Héctor Jiménez",
+      "nom": "Hector Jimenez",
       "email": "hector@example.com",
       "rol": "Administrador",
       "dataAlta": "2026-01-15",
@@ -109,11 +109,28 @@
       "destacat": true,
       "actiu": true,
       "descripcio": "Supervisora d'accessos."
+    },
+    {
+      "nom": "Pere Puig",
+      "email": "pere.puig@example.com",
+      "rol": "Desenvolupador",
+      "puntuacio": 80,
+      "id": "Zt3RD_fksjI"
     }
   ],
   "emailsExistents": [
-    "hector@example.com",
-    "laura.gomez@example.com",
-    "admin@example.com"
-  ]
+    {
+      "id": "1",
+      "email": "hector@example.com"
+    },
+    {
+      "id": "2",
+      "email": "laura.gomez@example.com"
+    },
+    {
+      "id": "3",
+      "email": "admin@example.com"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
