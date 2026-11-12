@@ -1,0 +1,64 @@
+<section class="formulari-zona">
+  <h2>Cerca Reactiva i Alta d'Usuaris</h2>
+
+  <form [formGroup]="formulari" (ngSubmit)="executarCerca()" class="form-grid">
+    <!-- Cerca -->
+    <div class="camp">
+      <label for="terme">Terme de cerca (mínim 3 caràcters):</label>
+      <input id="terme" type="text" formControlName="terme" placeholder="Escriu nom o email..." />
+      
+      @if (formulari.controls.terme.invalid && (formulari.controls.terme.dirty || formulari.controls.terme.touched)) {
+        @if (formulari.controls.terme.errors?.['minlength']) {
+          <span class="error" role="alert">Mínim 3 caràcters requerits.</span>
+        }
+        @if (formulari.controls.terme.errors?.['paraulaProhibida']) {
+          <span class="error" role="alert">El terme no pot contenir "admin".</span>
+        }
+      }
+    </div>
+
+    <button type="submit" [disabled]="formulari.controls.terme.invalid" class="btn-cerca">
+      Cercar i Desar Historial
+    </button>
+  </form>
+
+  <!-- Historial de Cerques (localStorage) -->
+  @if (historialService.historial().length > 0) {
+    <div class="historial">
+      <p>Historial de cerques:</p>
+      <div class="xips">
+        @for (item of historialService.historial(); track item) {
+          <button type="button" class="xip" (click)="reutilitzarCerca(item)">🔍 {{ item }}</button>
+        }
+        <button type="button" class="btn-netejar" (click)="historialService.netejar()">Netejar historial</button>
+      </div>
+    </div>
+  }
+
+  <hr />
+
+  <!-- Alta amb Validació Asíncrona -->
+  <h3>Nou Usuari (POST API)</h3>
+  <div class="form-alta">
+    <div class="camp">
+      <label for="nomAlta">Nom Complet:</label>
+      <input id="nomAlta" type="text" [formControl]="formulari.controls.nomAlta" />
+    </div>
+
+    <div class="camp">
+      <label for="emailAlta">Email (Validació Asíncrona):</label>
+      <input id="emailAlta" type="email" [formControl]="formulari.controls.emailAlta" />
+      
+      @if (formulari.controls.emailAlta.pending) {
+        <span class="pending">⌛ Comprovant email a l'API...</span>
+      }
+      @if (formulari.controls.emailAlta.errors?.['emailDuplicat']) {
+        <span class="error" role="alert">Aquest email ja està registrat a l'API!</span>
+      }
+    </div>
+
+    <button type="button" (click)="crearNouUsuari()" [disabled]="formulari.invalid || enviant()" class="btn-alta">
+      {{ enviant() ? 'Enviant...' : 'Crear Usuari' }}
+    </button>
+  </div>
+</section>

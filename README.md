@@ -2,24 +2,27 @@
 
 <h1 align="center">Gestor d'usuaris</h1>
 
-<p align="center">
-  <b>Aquest repositori conté un sistema de gestió d'usuaris dissenyat per administrar el registre, l'autenticació i el control de rols de manera eficient. Aquesta aplicació per a la visualització, cerca i gestió d'usuaris amb filtres per rol i cerca per nom/email, comptador dinàmic i panell de detall seleccionat.</b>
+<p align="justify">
+  <b>Aquest repositori conté un sistema de gestió d'usuaris dissenyat per administrar el registre, la visualització i el control de rols de manera eficient. L'aplicació permet la consulta, cerca i gestió d'usuaris amb filtres combinats per rol i cerca reactiva per nom o correu electrònic, comptador dinàmic de resultats i un panell lateral de detall seleccionat.
+  <br />
+  Amb la integració l'aplicació es connecta a una API REST local (<code>json-server</code>) mitjançant <code>HttpClient</code>, normalitza les dades externes a través d'un adaptador propi i gestiona de manera reactiva (amb Signals i RxJS <code>switchMap</code>) els estats de càrrega, èxit i error amb opció de reintentar. A més, incorpora formularis reactius avançats per donar d'alta nous usuaris (peticions <code>POST</code>) amb validacions síncrones i validació asíncrona de disponibilitat d'email, així com un historial de cerques persistent emmagatzemat a <code>localStorage</code>.</b>
 </p>
 
 ------------------------------------------------------
 
 ## 📑 Índex de Continguts
 
-* [1. Sobre el Projecte](#1-sobre-el-projecte)
-* [2. Requisits del Sistema](#2-requisits-del-sistema)
-* [3. Scripts Disponibles](#3-scripts-disponibles)
-* [4. Guia d'Instal·lació](#4-guia-dinstal·lació)
-* [4.1. Branch ra1-setup](#4-1-branch-ra1-setup)
-* [4.2. Branch ra2-components](#4-2-branch-ra2-components)
-* [4.3. Branch ra3-serveis](#4-3-branch-ra3-serveis)
-* [5. Estructura del Projecte](#5-estructura-del-projecte)
-* [6. Tecnologies Utilitzades](#6-tecnologies-utilitzades)
-* [7. Autors i Llicència](#7-autors-i-llicència)
+- [1. Sobre el Projecte](#1-sobre-el-projecte)
+- [2. Requisits del Sistema](#2-requisits-del-sistema)
+- [3. Scripts Disponibles](#3-scripts-disponibles)
+- [4. Guia d'Instal·lació](#4-guia-dinstallació)
+  - [4.1. Branch ra1-setup](#41-branch-ra1-setup)
+  - [4.2. Branch ra2-components](#42-branch-ra2-components)
+  - [4.3. Branch ra3-serveis](#43-branch-ra3-serveis)
+  - [4.4. Branch ra4-navegacio](#44-branch-ra4-navegacio)
+- [5. Estructura del Projecte](#5-estructura-del-projecte)
+- [6. Tecnologies Utilitzades](#6-tecnologies-utilitzades)
+- [7. Autors i Llicència](#7-autors-i-llicència)
 
 ------------------------------------------------------
 
@@ -30,6 +33,11 @@ Aquest projecte ha estat creat com a part del mòdul de desenvolupament web. L'o
 
 **ra2-components**
 Aquest repositori conté un sistema de gestió d'usuaris dissenyat per administrar el registre, l'autenticació i el control de rols de manera eficient. Aquesta aplicació per a la visualització, cerca i gestió d'usuaris amb filtres per rol i cerca per nom/email, comptador dinàmic i panell de detall seleccionat.
+
+**ra3-serveis**
+En aquesta branca s'ha integrat l'aplicació amb serveis externs mitjançant `HttpClient` i una API local simulada amb `json-server`. S'han separat els models de resposta d'API i els models interns mitjançant un adaptador normalitzador, i s'ha implementat un servei centralitzat amb peticions `GET` i `POST`, gestió reactiva d'estats (`carregant`, `exit` i `error` amb opció de reintent) mitjançant Signals i fluxos de cerca amb RxJS switchMap. A més, s'han incorporat formularis reactius amb validacions síncrones i asíncrones (amb debounce) i persistència de l'historial de cerques a `localStorage`.
+
+**ra4-navegacio**
 
 ------------------------------------------------------
 
@@ -1440,14 +1448,803 @@ git log --oneline --decorate --max-count=5
 
 ### 4.3. Branch ra3-serveis
 
-**AQUII**
+1. Crearem el fitxer `usuaris.json`, per substituir el fitxer de dades mock.
 
+```bash
+# tools/api/usuaris.json
+{
+  "usuaris": [
+    { "id": "usr-001", "nom": "Hector Jimenez", "email": "hector@example.com", "rol": "Administrador", "dataAlta": "2026-01-15", "puntuacio": 98, "destacat": true, "actiu": true, "descripcio": "Administrador principal del sistema." },
+    { "id": "usr-002", "nom": "Laura Gómez", "email": "laura.gomez@example.com", "rol": "Desenvolupador", "dataAlta": "2026-02-01", "puntuacio": 85, "destacat": false, "actiu": true, "descripcio": "Frontend Angular." },
+    { "id": "usr-003", "nom": "Marc Vila", "email": "marc.vila@example.com", "rol": "Dissenyador", "dataAlta": "2026-02-10", "puntuacio": 90, "destacat": true, "actiu": true, "descripcio": "Disseny UI/UX i accessibilitat." },
+    { "id": "usr-004", "nom": "Anna Soler", "email": "anna.soler@example.com", "rol": "Gestor", "dataAlta": "2026-03-05", "puntuacio": 78, "destacat": false, "actiu": true, "descripcio": "Gestora de projectes." },
+    { "id": "usr-005", "nom": "Jordi Serra", "email": "jordi.serra@example.com", "rol": "Analista", "dataAlta": "2026-03-12", "puntuacio": 92, "destacat": true, "actiu": true, "descripcio": "Analista de dades." },
+    { "id": "usr-006", "nom": "Marta Roca", "email": "marta.roca@example.com", "rol": "Desenvolupador", "dataAlta": "2026-04-02", "puntuacio": 88, "destacat": false, "actiu": true, "descripcio": "Desenvolupadora Backend." },
+    { "id": "usr-007", "nom": "Pau Claris", "email": "pau.claris@example.com", "rol": "Gestor", "dataAlta": "2026-04-20", "puntuacio": 70, "destacat": false, "actiu": false, "descripcio": "Coordinador d'operacions." },
+    { "id": "usr-008", "nom": "Elena Noguera", "email": "elena.noguera@example.com", "rol": "Dissenyador", "dataAlta": "2026-05-11", "puntuacio": 95, "destacat": true, "actiu": true, "descripcio": "Especialista CSS." },
+    { "id": "usr-009", "nom": "Sergi Vidal", "email": "sergi.vidal@example.com", "rol": "Analista", "dataAlta": "2026-05-25", "puntuacio": 82, "destacat": false, "actiu": true, "descripcio": "Ciberseguretat." },
+    { "id": "usr-010", "nom": "Clara Martí", "email": "clara.marti@example.com", "rol": "Administrador", "dataAlta": "2026-06-01", "puntuacio": 91, "destacat": true, "actiu": true, "descripcio": "Supervisora d'accessos." }
+  ],
+  "emailsExistents": [
+    "hector@example.com",
+    "laura.gomez@example.com",
+    "admin@example.com"
+  ]
+}
+```
 
-Iniciarem el servei per poder visualitzar el funcionament de l'aplicatiu.
+2. Crearem el fitxer `environment.ts`, per poder verificar el correcte funcionament.
+
+```bash
+# src/environments/environment.ts
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:4301'
+};
+```
+
+3. Modificarem el fitxer `usuari.model.ts`, per poder tindre el Model d'API.
+
+```bash
+# src/app/models/usuari.model.ts
+export type RolUsuari = 'Administrador' | 'Desenvolupador' | 'Dissenyador' | 'Gestor' | 'Analista' | 'Tots';
+
+// Model Intern
+export interface Usuari {
+  id: string;
+  nom: string;
+  email: string;
+  rol: RolUsuari;
+  dataAlta: string;
+  puntuacio: number;
+  destacat?: boolean;
+  actiu?: boolean;
+  descripcio?: string;
+}
+
+// Model API REST
+export interface UsuariApiResponse {
+  id: string;
+  nom?: string;
+  name?: string;
+  email: string;
+  rol?: string;
+  dataAlta?: string;
+  puntuacio?: number;
+  destacat?: boolean;
+  actiu?: boolean;
+  descripcio?: string;
+}
+
+export type EstatServei = 'inicial' | 'carregant' | 'exit' | 'error';
+
+export interface EstatUsuaris {
+  estat: EstatServei;
+  usuaris: Usuari[];
+  error?: string;
+}
+
+export interface NouUsuari {
+  nom: string;
+  email: string;
+  rol: RolUsuari;
+  puntuacio: number;
+  descripcio?: string;
+}
+```
+
+4. Crearem el fitxer `usuari.adaptador.ts`, per poder tindre un control de les accions.
+
+```bash
+# src/app/adaptadors/usuari.adaptador.ts
+import { Usuari, UsuariApiResponse } from '../models/usuari.model';
+
+const ROLES_NORMALITZATS: Record<string, any> = {
+  admin: 'Administrador',
+  developer: 'Desenvolupador',
+  designer: 'Dissenyador',
+  manager: 'Gestor',
+  analyst: 'Analista'
+};
+
+function normalitzaRol(rol: string | undefined): any {
+  const net = (rol ?? '').trim().toLowerCase();
+  return ROLES_NORMALITZATS[net] || (rol?.trim() ?? 'Desenvolupador');
+}
+
+function numeroSegur(valor: unknown, perDefecte = 50): number {
+  const n = Number(valor);
+  return Number.isFinite(n) ? n : perDefecte;
+}
+
+export function adaptarUsuariApi(api: UsuariApiResponse): Usuari {
+  return {
+    id: String(api.id || Date.now()),
+    nom: (api.nom || api.name || 'Sense Nom').trim(),     // Normalització 1: trim() i fallback
+    email: (api.email || '').trim().toLowerCase(),         // Normalització 2: minúscules
+    rol: normalitzaRol(api.rol),                           // Normalització 3: traducció de rols
+    dataAlta: api.dataAlta || new Date().toISOString().split('T')[0], // Normalització 4: data per defecte
+    puntuacio: numeroSegur(api.puntuacio, 50),
+    destacat: api.destacat === true,
+    actiu: api.actiu !== false,
+    descripcio: (api.descripcio || 'Sense biografia disponible.').trim()
+  };
+}
+
+export function adaptarUsuarisApi(llista: UsuariApiResponse[]): Usuari[] {
+  return llista.map(adaptarUsuariApi);
+}
+```
+
+5. Crearem el fitxer `comuns.validators.ts`, per poder els validadors personalitzats i asíncrons segons les necessitats.
+
+```bash
+# src/app/validacions/comuns.validators.ts
+import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+
+export function senseParaula(paraula: string): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const text = String(control.value || '').toLowerCase();
+    return text.includes(paraula.toLowerCase()) ? { paraulaProhibida: { paraula } } : null;
+  };
+}
+```
+
+6. Crearem el fitxer `usuari.validators.ts`, per poder els validadors personalitzats i asíncrons segons les necessitats.
+
+```bash
+# src/app/validacions/usuari.validators.ts
+import { AbstractControl, ValidationErrors, AsyncValidatorFn } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { Observable, of, timer } from 'rxjs';
+import { map, switchMap, catchError } from 'rxjs/operators';
+
+export function emailDisponible(http: HttpClient, apiUrl: string): AsyncValidatorFn {
+  return (control: AbstractControl): Observable<ValidationErrors | null> => {
+    const email = String(control.value || '').trim();
+    if (!email || !email.includes('@')) return of(null);
+
+    return timer(500).pipe(
+      switchMap(() =>
+        http.get<string[]>(`${apiUrl}/emailsExistents`).pipe(
+          map(emails => emails.includes(email) ? { emailDuplicat: { email } } : null),
+          catchError(() => of(null))
+        )
+      )
+    );
+  };
+}
+```
+
+7. Crearem el fitxer `index.ts`, per poder tindre les rutes dels fitxers d'on es guarden les validacions.
+
+```bash
+# src/app/validacions/index.ts
+export * from './comuns.validators';
+export * from './usuari.validators';
+```
+
+8. Crearem el fitxer `historial-cerques.service.ts`, per poder fer un Historial de cerques amb `localStorage`.
+
+```bash
+# src/app/services/historial-cerques.service.ts
+import { Injectable, signal } from '@angular/core';
+
+@Injectable({ providedIn: 'root' })
+export class HistorialCerquesService {
+  private readonly CLAU_STORAGE = 'eac3_historial_cerques';
+  private readonly _historial = signal<string[]>(this.carregarHistorial());
+  readonly historial = this._historial.asReadonly();
+
+  afegirCerca(terme: string): void {
+    const net = terme.trim();
+    if (!net || net.length < 3) return;
+
+    const actuals = this._historial();
+    // Evita duplicats consecutius
+    if (actuals[0] === net) return;
+
+    const nouHistorial = [net, ...actuals.filter(t => t !== net)].slice(0, 5);
+    this._historial.set(nouHistorial);
+    this.desarStorage(nouHistorial);
+  }
+
+  netejar(): void {
+    this._historial.set([]);
+    this.desarStorage([]);
+  }
+
+  private carregarHistorial(): string[] {
+    try {
+      const dades = localStorage.getItem(this.CLAU_STORAGE);
+      return dades ? JSON.parse(dades) : [];
+    } catch (e) {
+      console.error('Error llegint localStorage:', e);
+      return [];
+    }
+  }
+
+  private desarStorage(llista: string[]): void {
+    try {
+      localStorage.setItem(this.CLAU_STORAGE, JSON.stringify(llista));
+    } catch (e) {
+      console.error('Error guardant a localStorage:', e);
+    }
+  }
+}
+```
+
+9. Crearem el fitxer `usuari.service.ts`, per poder fer ús de "Servei HTTP" amb `Signals` i `switchMap`.
+
+```bash
+# src/app/services/usuari.service.ts
+import { Injectable, inject, signal } from '@angular/core';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { Observable, Subject, of, timer } from 'rxjs';
+import { switchMap, map, catchError, tap, retry } from 'rxjs/operators';
+import { Usuari, UsuariApiResponse, EstatUsuaris, NouUsuari } from '../models/usuari.model';
+import { adaptarUsuariApi, adaptarUsuarisApi } from '../adaptadors/usuari.adaptador';
+import { environment } from '../../environments/environment';
+
+export interface CriterisCercaUsuari {
+  terme: string;
+  rol: string;
+}
+
+@Injectable({ providedIn: 'root' })
+export class UsuariService {
+  private readonly http = inject(HttpClient);
+  private readonly apiUrl = `${environment.apiUrl}/usuaris`;
+
+  private readonly criterisInicials: CriterisCercaUsuari = { terme: '', rol: 'Tots' };
+  private readonly criteris$ = new Subject<CriterisCercaUsuari>();
+  private darrersCriteris = this.criterisInicials;
+
+  private readonly estatSignal = signal<EstatUsuaris>({ estat: 'inicial', usuaris: [] });
+  readonly estat = this.estatSignal.asReadonly();
+
+  constructor() {
+    // Flux de cerca amb RxJS switchMap
+    this.criteris$.pipe(
+      tap(criteris => {
+        this.darrersCriteris = criteris;
+        this.estatSignal.set({ estat: 'carregant', usuaris: [] });
+      }),
+      switchMap(criteris => this.obtenirUsuarisApi(criteris).pipe(
+        map((usuaris): EstatUsuaris => ({ estat: 'exit', usuaris })),
+        catchError((err: HttpErrorResponse) => of<EstatUsuaris>({
+          estat: 'error',
+          usuaris: [],
+          error: this.gestionarError(err)
+        }))
+      ))
+    ).subscribe(estat => this.estatSignal.set(estat));
+  }
+
+  carregarTot(): void {
+    this.cercar(this.criterisInicials);
+  }
+
+  cercar(criteris: CriterisCercaUsuari): void {
+    this.criteris$.next({ terme: criteris.terme.trim(), rol: criteris.rol });
+  }
+
+  reintentar(): void {
+    this.criteris$.next(this.darrersCriteris);
+  }
+
+  crearUsuari(nou: NouUsuari): Observable<Usuari> {
+    return this.http.post<UsuariApiResponse>(this.apiUrl, nou).pipe(
+      map(adaptarUsuariApi),
+      tap(() => this.reintentar())
+    );
+  }
+
+  private obtenirUsuarisApi(criteris: CriterisCercaUsuari): Observable<Usuari[]> {
+    let params = new HttpParams();
+    if (criteris.rol && criteris.rol !== 'Tots') {
+      params = params.set('rol', criteris.rol);
+    }
+
+    return this.http.get<UsuariApiResponse[]>(this.apiUrl, { params }).pipe(
+      retry({ count: 2, delay: 1000 }),
+      map(adaptarUsuarisApi),
+      map(usuaris => this.filtrarPerText(usuaris, criteris.terme))
+    );
+  }
+
+  private filtrarPerText(usuaris: Usuari[], terme: string): Usuari[] {
+    const text = terme.trim().toLowerCase();
+    if (!text) return usuaris;
+    return usuaris.filter(u => u.nom.toLowerCase().includes(text) || u.email.toLowerCase().includes(text));
+  }
+
+  private gestionarError(err: HttpErrorResponse): string {
+    if (err.status === 0) return "No es pot connectar amb l'API. Executa 'npm run api'.";
+    if (err.status === 404) return "Recurs no trobat a la URL especificada.";
+    return `Error de servidor (${err.status}): ${err.message}`;
+  }
+}
+```
+
+10. Crearem el component `formulari-usuari`, per poder crear "Formulari reactiu d'alta" i el "cerca avançada".
+
+```bash
+# Subcomponent de formulari-usuari
+ng generate component components/formulari-usuari --add-type-to-class-name
+```
+
+Modificarem el fitxer `formulari-usuari.component.ts`.
+
+```bash
+# src/app/components/formulari-usuari/formulari-usuari.component.ts
+import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { senseParaula } from '../../validacions/comuns.validators';
+import { emailDisponible } from '../../validacions/usuari.validators';
+import { HistorialCerquesService } from '../../services/historial-cerques.service';
+import { UsuariService } from '../../services/usuari.service';
+import { environment } from '../../../environments/environment';
+
+@Component({
+  selector: 'app-formulari-usuari',
+  standalone: true,
+  imports: [ReactiveFormsModule],
+  templateUrl: './formulari-usuari.component.html',
+  styleUrl: './formulari-usuari.component.scss'
+})
+export class FormulariUsuariComponent {
+  private readonly fb = inject(FormBuilder);
+  private readonly http = inject(HttpClient);
+  readonly usuariService = inject(UsuariService);
+  readonly historialService = inject(HistorialCerquesService);
+
+  readonly enviant = signal(false);
+
+  // Formulari Reactiu amb Validació Síncrona i Asíncrona
+  readonly formulari = this.fb.group({
+    terme: ['', [Validators.minLength(3), senseParaula('admin')]],
+    emailAlta: ['', [Validators.required, Validators.email], [emailDisponible(this.http, environment.apiUrl)]],
+    nomAlta: ['', [Validators.required, Validators.minLength(4)]],
+    rolAlta: ['Desenvolupador', Validators.required],
+    puntuacioAlta: [80, [Validators.required, Validators.min(0), Validators.max(100)]]
+  });
+
+  executarCerca(): void {
+    const terme = this.formulari.controls.terme.value || '';
+    this.historialService.afegirCerca(terme);
+    this.usuariService.cercar({ terme, rol: 'Tots' });
+  }
+
+  reutilitzarCerca(terme: string): void {
+    this.formulari.controls.terme.setValue(terme);
+    this.executarCerca();
+  }
+
+  crearNouUsuari(): void {
+    if (this.formulari.invalid || this.formulari.pending) return;
+
+    this.enviant.set(true);
+    const nou = {
+      nom: this.formulari.controls.nomAlta.value!,
+      email: this.formulari.controls.emailAlta.value!,
+      rol: this.formulari.controls.rolAlta.value! as any,
+      puntuacio: this.formulari.controls.puntuacioAlta.value!
+    };
+
+    this.usuariService.crearUsuari(nou).subscribe({
+      next: () => {
+        alert('Usuari creat amb èxit!');
+        this.enviant.set(false);
+      },
+      error: () => this.enviant.set(false)
+    });
+  }
+}
+```
+
+11. Modificarem el fitxer `formulari-usuari.component.html`.
+
+```html
+# src/app/components/formulari-usuari/formulari-usuari.component.html
+<section class="formulari-zona">
+  <h2>Cerca Reactiva i Alta d'Usuaris</h2>
+
+  <form [formGroup]="formulari" (ngSubmit)="executarCerca()" class="form-grid">
+    <!-- Cerca -->
+    <div class="camp">
+      <label for="terme">Terme de cerca (mínim 3 caràcters):</label>
+      <input id="terme" type="text" formControlName="terme" placeholder="Escriu nom o email..." />
+      
+      @if (formulari.controls.terme.errors?.['minlength']) {
+        <span class="error" role="alert">Mínim 3 caràcters requerits.</span>
+      }
+      @if (formulari.controls.terme.errors?.['paraulaProhibida']) {
+        <span class="error" role="alert">El terme no pot contenir "admin".</span>
+      }
+    </div>
+
+    <button type="submit" [disabled]="formulari.controls.terme.invalid" class="btn-cerca">
+      Cercar i Desar Historial
+    </button>
+  </form>
+
+  <!-- Historial de Cerques (localStorage) -->
+  @if (historialService.historial().length > 0) {
+    <div class="historial">
+      <p>Historial de cerques:</p>
+      <div class="xips">
+        @for (item of historialService.historial(); track item) {
+          <button type="button" class="xip" (click)="reutilitzarCerca(item)">🔍 {{ item }}</button>
+        }
+        <button type="button" class="btn-netejar" (click)="historialService.netejar()">Buidar</button>
+      </div>
+    </div>
+  }
+
+  <hr />
+
+  <!-- Alta amb Validació Asíncrona -->
+  <h3>Nou Usuari (POST API)</h3>
+  <div class="form-alta">
+    <div class="camp">
+      <label for="nomAlta">Nom Complet:</label>
+      <input id="nomAlta" type="text" [formControl]="formulari.controls.nomAlta" />
+    </div>
+
+    <div class="camp">
+      <label for="emailAlta">Email (Validació Asíncrona):</label>
+      <input id="emailAlta" type="email" [formControl]="formulari.controls.emailAlta" />
+      
+      @if (formulari.controls.emailAlta.pending) {
+        <span class="pending">⌛ Comprovant email a l'API...</span>
+      }
+      @if (formulari.controls.emailAlta.errors?.['emailDuplicat']) {
+        <span class="error" role="alert">Aquest email ja està registrat a l'API!</span>
+      }
+    </div>
+
+    <button type="button" (click)="crearNouUsuari()" [disabled]="formulari.invalid || enviant()" class="btn-alta">
+      {{ enviant() ? 'Enviant...' : 'Crear Usuari' }}
+    </button>
+  </div>
+</section>
+```
+
+12. Modificarem el fitxer `formulari-usuari.component.scss`.
+
+```bash
+# src/app/components/formulari-usuari/formulari-usuari.component.scss
+.formulari-zona {
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.camp {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+
+  label { font-weight: 600; margin-bottom: 0.25rem; }
+  input { padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px; }
+}
+
+.error { color: #dc2626; font-size: 0.85rem; margin-top: 0.25rem; }
+.pending { color: #2563eb; font-size: 0.85rem; }
+
+.historial {
+  margin-top: 1rem;
+  .xips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .xip { background: #e0f2fe; border: none; padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; }
+  .btn-netejar { background: #fee2e2; color: #b91c1c; border: none; padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; }
+}
+
+.btn-cerca, .btn-alta {
+  background: #2563eb; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 4px; cursor: pointer;
+  &:disabled { background: #94a3b8; }
+}
+```
+
+13. Modificarem el fitxer `app.component.ts`.
+
+```bash
+# src/app/app.component.ts
+import { Component, OnInit, inject } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { DatePipe } from '@angular/common';
+
+import { BarraFiltresUsuariComponent, FiltresUsuari } from './components/barra-filtres-usuari/barra-filtres-usuari.component';
+import { LlistaUsuarisComponent } from './components/llista-usuaris/llista-usuaris.component';
+import { DetallUsuariComponent } from './components/detall-usuari/detall-usuari.component';
+import { FormulariUsuariComponent } from './components/formulari-usuari/formulari-usuari.component';
+
+import { Usuari } from './models/usuari.model';
+import { UsuariService } from './services/usuari.service';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [
+    RouterOutlet,
+    DatePipe,
+    BarraFiltresUsuariComponent,
+    LlistaUsuarisComponent,
+    DetallUsuariComponent,
+    FormulariUsuariComponent
+  ],
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.scss'
+})
+export class AppComponent implements OnInit {
+  readonly usuariService = inject(UsuariService);
+
+  usuariSeleccionat: Usuari | undefined = undefined;
+  filtresActuals: FiltresUsuari = { text: '', rol: 'Tots' };
+
+  ngOnInit(): void {
+    this.usuariService.carregarTot();
+  }
+
+  actualitzaFiltres(filtres: FiltresUsuari): void {
+    this.filtresActuals = filtres;
+    this.usuariService.cercar({ terme: filtres.text, rol: filtres.rol });
+  }
+
+  seleccionaUsuari(usuari: Usuari): void {
+    this.usuariSeleccionat = usuari;
+  }
+
+  tancaDetall(): void {
+    this.usuariSeleccionat = undefined;
+  }
+}
+```
+
+14. Modificarem el fitxer `app.component.html`.
+
+```html
+# src/app/app.component.html
+<header class="capcalera-principal">
+  <h1>Gestor d'Usuaris (EAC3 - RA3)</h1>
+  <p>Sistema integrat amb HttpClient, RxJS switchMap, Signals i Formularis Reactius</p>
+</header>
+
+<main id="contingut-principal" class="layout-principal">
+  <!-- BANNER D'ERROR I BOTÓ REINTENTAR -->
+  @if (usuariService.estat().estat === 'error') {
+    <section class="banner-error" role="alert" aria-live="assertive">
+      <h2>❌ Error en la comunicació amb el servidor</h2>
+      <p>{{ usuariService.estat().error }}</p>
+      <button type="button" (click)="usuariService.reintentar()" class="btn-reintentar">
+        🔄 Reintentar petició
+      </button>
+    </section>
+  }
+
+  <!-- FORMULARI REACTIU -->
+  <section class="zona-filtres">
+    <app-formulari-usuari />
+    <app-barra-filtres-usuari (filtresCanviats)="actualitzaFiltres($event)" />
+  </section>
+
+  <!-- ESTAT CARREGANT -->
+  @if (usuariService.estat().estat === 'carregant') {
+    <section class="estat-carregant" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Carregant dades des de l'API REST...</p>
+    </section>
+  }
+
+  <!-- ESTAT ÈXIT -->
+  @if (usuariService.estat().estat === 'exit') {
+    <section class="resultats">
+      <h2>
+        Llistat d'Usuaris
+        <span class="comptador">{{ usuariService.estat().usuaris.length }} resultats</span>
+      </h2>
+
+      <app-llista-usuaris
+        [usuaris]="usuariService.estat().usuaris"
+        [usuariSeleccionatId]="usuariSeleccionat?.id"
+        (selecciona)="seleccionaUsuari($event)"
+      />
+    </section>
+  }
+
+  <!-- PANELL DE DETALL -->
+  <app-detall-usuari [usuari]="usuariSeleccionat" (tancar)="tancaDetall()" />
+</main>
+```
+
+15. Modificarem el fitxer `app.component.scss`.
+
+```bash
+# src/app/app.component.scss
+.capcalera-principal {
+  text-align: center;
+  padding: 2rem;
+  h1 { color: #1e293b; margin: 0; }
+  p { color: #64748b; }
+}
+
+.layout-principal {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.banner-error {
+  background-color: #fef2f2;
+  border: 2px solid #ef4444;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  color: #991b1b;
+  margin-bottom: 2rem;
+
+  .btn-reintentar {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+}
+
+.spinner {
+  width: 40px; height: 40px; margin: 2rem auto;
+  border: 4px solid #cbd5e1; border-top-color: #2563eb;
+  border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+```
+
+16. Modificarem el fitxer `app.config.ts`, per poder fer ús de provideHttpClient haurem d'afegir la seva ubicació. 
+
+```bash
+# src/app/app.config.ts
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes),
+    provideHttpClient() // Requisit per utilitzar HttpClient
+  ]
+};
+```
+
+17. Modificarem el fitxer `main.ts`, pel funcionament de l'aplicatiu i reconegui la nova importació del nom aplicatiu i el pugui importar.
+
+```bash
+# src/main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { AppComponent } from './app/app.component';
+
+bootstrapApplication(AppComponent, appConfig)
+  .catch((err) => console.error(err));
+```
+
+18. Crearem el fitxer `models.md`, documentar les propietats i acciones que tindràs aquesta part.
+
+```bash
+# docs/models.md
+# Amb comentatris...
+# Models i Adaptadors (EAC3)
+
+## Interfícies
+# - `UsuariApiResponse`: Resposta crua de l'API REST.
+# - `Usuari`: Model intern normalitzat.
+
+## Taula de Mapatge
+# | Camp API | Camp Intern | Transformació |
+# |---|---|---|
+# | `id` | `id` | String segur |
+# | `nom` / `name` | `nom` | `trim()` i fallback |
+# | `email` | `email` | `trim()` i minúscules |
+# | `rol` | `rol` | Normalització a català |
+# | `dataAlta` | `dataAlta` | Data ISO per defecte |
+# | `puntuacio` | `puntuacio` | Conversió a número segur |
+```
+
+19. Crearem el fitxer `serveis.md`, documentar les propietats i acciones que tindràs aquesta part.
+
+```bash
+# docs/serveis.md
+# Amb comentatris...
+# Servei HTTP (UsuariService)
+
+# - **GET /usuaris**: Carrega usuaris amb suport de `switchMap` per cerques reactives.
+# - **POST /usuaris**: Crea un nou usuari i refresca la llista.
+# - **Signals**: Exposa l'estat (`estat`) amb 4 fases (`inicial`, `carregant`, `exit`, `error`).
+```
+
+20. Crearem/Modificarem el fitxer `formularis.md`, documentar les propietats i acciones que tindràs aquesta part.
+
+```bash
+# docs/formularis.md
+# Amb comentatris...
+# Formularis i Historial (FormulariUsuariComponent)
+
+# - **Validació Síncrona**: Longitud mínima i paraules prohibides (`senseParaula`).
+# - **Validació Asíncrona**: `emailDisponible()` consulta `GET /emailsExistents` amb debounce.
+# - **Historial**: Desat a `localStorage` amb gestió de duplicats i `try/catch`.
+```
+
+**Validar tot el Projecte**
+
+Per poder fer ús l'API Mock `json-server` instal·larem amb la següent comanda.
+
+```bash
+npm install -D json-server
+```
+
+Obrirem el fitxer package.json (ubicat a l'arrel del projecte), busca la secció `"scripts": { ... }` afegirem una línia amb el paràmetre `"api"`.
+
+```bash
+"scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "api": "json-server --watch tools/api/usuaris.json --port 4301"
+  },
+```
+
+Per provar les validacions asíncrones i la comunicació HTTP des del `ElementService` una de dues opcions per executar-ho.
+
+```bash
+npm run api
+```
+
+o
+
+```bash
+npx json-server --watch tools/api/usuaris.json --port 4301
+```
+
+D'aquesta manera podrà respondre des la [API](http://localhost:4301/usuaris)
+
+Si és necessari actualitzarem els serveis del servidor.
+
+```bash
+npm install -g npm@12.2.2
+```
+
+Amb un altre terminal farem córrer l'aplicatiu.
 
 ```bash
 ng serve --open
 ```
+
+**Validació de les proves**
+
+```bash
+npm test
+```
+
+S'ha executat la suite de proves unitàries del projecte mitjançant l'entorn de proves d'Angular (Vitest). Els 7 fitxers de prova corresponents a l'aplicació principal (`AppComponent`) i a tots els components de la interfície (`BarraFiltresUsuariComponent`, `DetallUsuariComponent`, `EtiquetaRolComponent`, `FormulariUsuariComponent`, `LlistaUsuarisComponent` i `TargetaUsuariComponent`) s'han compilat i superat correctament (`7 passed`), verificant la correcta instanciació i renderització de cada component sense errors d'execució.
+
+**Validació de compilació per a producció**
+
+```bash
+npm run build
+```
+
+S'ha executat la comanda `npm run build` per generar el paquet final de l'aplicació optimitzat per a producció (`dist/`). El compilador d'Angular i TypeScript ha processat tots els components, serveis, adaptadors, validadors i estils sense cap error (`Application bundle generation complete`), confirmant que el tipatge estricte, les dependències i l'empaquetat són completament funcionals i llestos per al desplegament.
+
 
 Pujar-lo a GIT les actualitzacions fetes al repositori
 
@@ -1478,6 +2275,45 @@ git branch -a
 git log --oneline --decorate --max-count=5
 ```
 
+### 4.4. Branch ra4-navegacio
+
+**AQUII la Parte 4**
+
+
+Iniciarem el servei per poder visualitzar el funcionament de l'aplicatiu.
+
+```bash
+ng serve --open
+```
+
+Pujar-lo a GIT les actualitzacions fetes al repositori
+
+
+```bash
+#iniciar el GIT
+git init
+
+# cambiar a branca ra3-serveis
+git switch ra4-navegacio
+git status
+```
+
+Pujares les branques creades localment al remot.
+
+```bash
+git add .
+git commit -m "Pujar les noves funcions de l'aplicatiu"
+git push -u origin ra4-navegacio
+# entoria tendira que ir en la resta de  ramas ya que es una continuacion
+```
+
+Ho podrem verificar de la següent manera.
+
+```bash
+git branch -a
+git log --oneline --decorate --max-count=5
+```
+
 ------------------------------------------------------
 
 ## 5. Estructura del Projecte
@@ -1486,10 +2322,21 @@ Actualizar estructura segons evolucioni el projecte
 
 ```text
 ioc-angular-gestor-usuario-hector-jimenez/
-├── .github/              # Workflow i accions de CI/CD
-├── public/                (recursos estàtics)
-├── src/                  # Codi font de l'aplicació
-│   ├── app/              # Components, serveis i mòduls
+├── .github/                                                 # Workflow i accions de CI/CD
+├── public/                                                  # (recursos estàtics)
+├── tools/
+│     └── api/
+│          └── usuaris.json                                  # API Mock per a json-server (port 4301)
+├── docs/
+│     ├── formularis.md                                      # Documentació de Formularis Reactius
+│     ├── models.md                                          # Documentació de Models i Adaptadors
+│     └── serveis.md                                         # Documentació del Servei HTTP
+├── src/                                                     # Codi font de l'aplicació
+│   ├── environments/
+│   │      └── environment.ts                                # Configuració de l'API URL
+│   ├── app/                                                 # Components, serveis i mòduls
+│   │   ├── adaptadors/
+│   │   │       └── usuari.adaptador.ts                      # Adaptador de dades API -> Model intern
 │   │   ├── components/
 │   │   │       ├── barra-filtres-usuari/
 │   │   │       │     ├── barra-filtres-usuari.component.ts
@@ -1503,6 +2350,10 @@ ioc-angular-gestor-usuario-hector-jimenez/
 │   │   │       │     ├── etiqueta-rol.component.ts
 │   │   │       │     ├── etiqueta-rol.component.html
 │   │   │       │     └── etiqueta-rol.component.scss
+│   │   │       ├── formulari-usuari/                        # Formulari reactiu d'alta/cerca amb historial
+│   │   │       │     ├── formulari-usuari.component.ts
+│   │   │       │     ├── formulari-usuari.component.html
+│   │   │       │     └── formulari-usuari.component.scss
 │   │   │       ├── llista-usuaris/
 │   │   │       │     ├── llista-usuaris.component.ts
 │   │   │       │     ├── llista-usuaris.component.html
@@ -1512,24 +2363,30 @@ ioc-angular-gestor-usuario-hector-jimenez/
 │   │   │             ├── targeta-usuari.component.html
 │   │   │             └── targeta-usuari.component.scss
 │   │   ├── moks/
-│   │   │   └── dades-usuaris.mock    # Recull de dades
-│   │   ├── services/      (preparatori, amb .gitkeep)
+│   │   │     └── dades-usuaris.mock                         # Recull de dades
+│   │   ├── services/
+│   │   │     ├── usuari.service.ts                          # Servei HTTP amb Signals i RxJS switchMap
+│   │   │     └── historial-cerques.service.ts               # Servei de localStorage amb try/catch
 │   │   ├── models/
-│   │   │   └── usuaris.model.ts    # Interficies de l'usuari
-│   │   ├── pages/         (preparatori, amb .gitkeep)
+│   │   │     └── usuaris.model.ts                           # Interficies de l'usuari
+│   │   ├── validacions/
+│   │   │     ├── comuns.validators.ts                       # Validadors síncrons reutilitzables
+│   │   │     ├── usuari.validators.ts                       # Validadors síncrons i asíncrons
+│   │   │     └── index.ts
+│   │   ├── pages/                                           # (preparatori, amb .gitkeep)
 │   │   ├── app.component.ts
 │   │   ├── app.component.html
 │   │   ├── app.component.scss
 │   │   ├── app.routes.ts
 │   │   └── app.config.ts
-│   ├── index.html        # Fitxer HTML principal
+│   ├── index.html                                           # Fitxer HTML principal
 │   ├── main.ts
-│   └── styles.scss       # Estils globals
-├── angular.json          # Configuració de l'Angular CLI
-├── package.json          # Manifest de dependències i scripts
-├── tsconfig.json         # Configuració base de TypeScript
+│   └── styles.scss                                          # Estils globals
+├── angular.json                                             # Configuració de l'Angular CLI
+├── package.json                                             # Manifest de dependències i scripts
+├── tsconfig.json                                            # Configuració base de TypeScript
 ├── README.md
-└── .gitignore            # Fitxers exclosos de Git (node_modules, dist)
+└── .gitignore                                               # Fitxers exclosos de Git (node_modules, dist)
 ```
 
 ------------------------------------------------------

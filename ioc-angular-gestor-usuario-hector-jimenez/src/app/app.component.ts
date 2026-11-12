@@ -1,16 +1,16 @@
-import { Component, signal, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { DatePipe } from '@angular/common';
 
 // Imports de componentes de usuario
-import { TargetaUsuariComponent } from './components/targeta-usuari/targeta-usuari.component';
 import { BarraFiltresUsuariComponent, FiltresUsuari } from './components/barra-filtres-usuari/barra-filtres-usuari.component';
 import { LlistaUsuarisComponent } from './components/llista-usuaris/llista-usuaris.component';
 import { DetallUsuariComponent } from './components/detall-usuari/detall-usuari.component';
+import { FormulariUsuariComponent } from './components/formulari-usuari/formulari-usuari.component';
 
 // Imports de modelos y datos ficticios
-import { USUARIS_MOCK } from './mocks/dades-usuaris.mock';
-import { Usuari, EstatLlista } from './models/usuari.model';
+import { Usuari } from './models/usuari.model';
+import { UsuariService } from './services/usuari.service';
 
 @Component({
   selector: 'app-root',
@@ -20,51 +20,25 @@ import { Usuari, EstatLlista } from './models/usuari.model';
     DatePipe,
     BarraFiltresUsuariComponent,
     LlistaUsuarisComponent,
-    TargetaUsuariComponent,
-    DetallUsuariComponent
+    DetallUsuariComponent,
+    FormulariUsuariComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class App implements OnInit {
-  // Estado de la interfaz mediante Signals de Angular
-  estat = signal<EstatLlista>('carregant');
-  
-  usuaris: Usuari[] = [];
-  usuarisFiltrats: Usuari[] = [];
+export class AppComponent implements OnInit {
+  readonly usuariService = inject(UsuariService);
+
   usuariSeleccionat: Usuari | undefined = undefined;
   filtresActuals: FiltresUsuari = { text: '', rol: 'Tots' };
 
   ngOnInit(): void {
-    this.carregarDades();
+    this.usuariService.carregarTot();
   }
 
-  // Carga asíncrona simulada de datos mock
-  carregarDades(): void {
-    this.estat.set('carregant');
-    setTimeout(() => {
-      this.usuaris = USUARIS_MOCK;
-      this.usuarisFiltrats = USUARIS_MOCK;
-      this.estat.set(USUARIS_MOCK.length > 0 ? 'disponible' : 'buit');
-    }, 800);
-  }
-
-  // Filtro combinado de búsqueda por texto (nombre/email) y rol
   actualitzaFiltres(filtres: FiltresUsuari): void {
     this.filtresActuals = filtres;
-    const cerca = filtres.text.trim().toLowerCase();
-
-    this.usuarisFiltrats = this.usuaris.filter(u => {
-      const coincideixRol = filtres.rol === 'Tots' || u.rol === filtres.rol;
-      const coincideixText = cerca === '' || 
-        u.nom.toLowerCase().includes(cerca) || 
-        u.email.toLowerCase().includes(cerca);
-      return coincideixRol && coincideixText;
-    });
-
-    if (this.usuariSeleccionat && !this.usuarisFiltrats.includes(this.usuariSeleccionat)) {
-      this.usuariSeleccionat = undefined;
-    }
+    this.usuariService.cercar({ terme: filtres.text, rol: filtres.rol });
   }
 
   seleccionaUsuari(usuari: Usuari): void {
