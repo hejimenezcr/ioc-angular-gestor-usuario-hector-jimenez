@@ -1,0 +1,91 @@
+<section class="pagina-detall">
+  <div class="accions-superiors">
+    <!-- Navegació programàtica amb Router -->
+    <button type="button" class="btn-tornar" (click)="tornarAlCataleg()">
+      ← Tornar al catàleg
+    </button>
+    <a routerLink="/admin/gestio" class="enllac-gestio">Anar a gestió (zona protegida)</a>
+  </div>
+
+  @if (estat().carregant) {
+    <p role="status">Carregant fitxa de l'usuari...</p>
+  } @else if (estat().error) {
+    <div class="error-detall" role="alert">
+      <h2>Usuari no trobat</h2>
+      <p>{{ estat().error }}</p>
+      <button type="button" (click)="tornarAlCataleg()">Tornar al llistat</button>
+    </div>
+  } @else if (estat().usuari; as u) {
+    <article class="fitxa-usuari">
+      <header class="fitxa-capcalera">
+        <div>
+          <h2>{{ u.nom }}</h2>
+          <p class="subtitol">ID d'usuari: <code>{{ u.id }}</code></p>
+        </div>
+        <app-etiqueta-rol [rol]="u.rol" [destacat]="u.destacat ?? false" />
+      </header>
+
+      <!-- Pestanyes del detall controlades amb queryParams (?tab=perfil | ?tab=rols | ?tab=activitat) -->
+      <nav class="pestanyes-nav" aria-label="Seccions del detall de l'usuari">
+        <a
+          [routerLink]="[]"
+          [queryParams]="{ tab: 'perfil' }"
+          queryParamsHandling="merge"
+          [class.activa]="pestanyaActiva() === 'perfil'">
+          Perfil general
+        </a>
+        <a
+          [routerLink]="[]"
+          [queryParams]="{ tab: 'rols' }"
+          queryParamsHandling="merge"
+          [class.activa]="pestanyaActiva() === 'rols'">
+          Rols i permisos
+        </a>
+        <a
+          [routerLink]="[]"
+          [queryParams]="{ tab: 'activitat' }"
+          queryParamsHandling="merge"
+          [class.activa]="pestanyaActiva() === 'activitat'">
+          Activitat i puntuació
+        </a>
+      </nav>
+
+      <!-- Contingut dinàmic segons la pestanya activa a la URL -->
+      <div class="pestanya-contingut">
+        @switch (pestanyaActiva()) {
+          @case ('perfil') {
+            <dl class="dades-llista">
+              <dt>Nom complet</dt>
+              <dd>{{ u.nom }}</dd>
+
+              <dt>Correu electrònic</dt>
+              <dd>{{ u.email }}</dd>
+
+              <dt>Data d'alta</dt>
+              <dd>{{ u.dataAlta | date:'dd/MM/yyyy' }}</dd>
+
+              <dt>Descripció</dt>
+              <dd>{{ u.descripcio || 'Sense descripció registrada.' }}</dd>
+            </dl>
+          }
+
+          @case ('rols') {
+            <div class="bloc-rols">
+              <p><strong>Rol assignat:</strong> {{ u.rol }}</p>
+              <p><strong>Estat del compte:</strong> {{ u.actiu !== false ? 'Actiu' : 'Inactiu' }}</p>
+              <p><strong>Perfil destacat:</strong> {{ u.destacat ? 'Sí' : 'No' }}</p>
+            </div>
+          }
+
+          @case ('activitat') {
+            <div class="bloc-activitat">
+              <p><strong>Puntuació acumulada:</strong> {{ u.puntuacio }} / 100 punts</p>
+              <progress [value]="u.puntuacio" max="100"></progress>
+              <p class="nota">Aquest indicador mostra el nivell d'activitat de l'usuari dins la plataforma.</p>
+            </div>
+          }
+        }
+      </div>
+    </article>
+  }
+</section>

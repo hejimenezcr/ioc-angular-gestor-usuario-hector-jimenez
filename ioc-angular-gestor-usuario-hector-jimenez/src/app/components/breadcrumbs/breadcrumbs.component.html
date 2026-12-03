@@ -1,0 +1,16 @@
+<!-- Fil d'Ariadna (Breadcrumbs) dinàmic basat en l'arbre de rutes d'Angular -->
+<nav class="breadcrumbs" aria-label="Fil d'Ariadna">
+  <ol>
+    <li><a routerLink="/usuaris">Inici</a></li>
+    @for (item of molles(); track item.url; let last = $last) {
+      <li aria-hidden="true" class="separador">/</li>
+      <li>
+        @if (last) {
+          <span aria-current="page" class="actual">{{ item.etiqueta }}</span>
+        } @else {
+          <a [routerLink]="item.url">{{ item.etiqueta }}</a>
+        }
+      </li>
+    }
+  </ol>
+</nav>

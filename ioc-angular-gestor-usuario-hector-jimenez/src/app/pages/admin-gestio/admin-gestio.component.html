@@ -1,0 +1,31 @@
+<section class="panell-admin">
+  <header class="panell-capcalera">
+    <div>
+      <h2>Panell d'Administració d'Usuaris</h2>
+      @if (authService.usuariActual(); as admin) {
+        <p>Sessió activa com a <strong>{{ admin.nom }}</strong> ({{ admin.email }})</p>
+      }
+    </div>
+
+    <div class="accions-admin">
+      <a routerLink="/admin/nou" class="btn-primari">+ Crear nou usuari</a>
+      <button type="button" (click)="tancarSessio()" class="btn-sortir">Tancar sessió</button>
+    </div>
+  </header>
+
+  <div class="resum-cards">
+    <article class="card-metrica">
+      <h3>Total d'usuaris registrats</h3>
+      <p class="xifra">{{ usuariService.estat().usuaris.length }}</p>
+    </article>
+
+    <article class="card-metrica">
+      <h3>Estat del servei REST</h3>
+      <p class="xifra">{{ usuariService.estat().estat }}</p>
+    </article>
+  </div>
+
+  <p class="nota-lazy">
+    Aquesta secció forma part del chunk diferit <code>admin.routes</code> protegit per <code>authGuard</code>.
+  </p>
+</section>

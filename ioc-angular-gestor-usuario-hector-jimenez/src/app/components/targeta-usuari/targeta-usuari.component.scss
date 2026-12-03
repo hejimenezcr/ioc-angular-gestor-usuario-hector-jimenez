@@ -1,62 +1,90 @@
 .targeta-usuari {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.25rem;
-  border: 2px solid #e5e7eb;
-  border-radius: 8px;
-  background-color: #ffffff;
-  transition: box-shadow 0.2s, border-color 0.2s;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
   &:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: #93c5fd;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.08);
   }
 
   &.seleccionat {
-    border-color: #2563eb;
-    background-color: #f0f9ff;
+    border: 2px solid #2563eb;
+    background: #eff6ff;
+  }
+
+  .capcalera-targeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+
+    time {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
   }
 
   h3 {
-    margin: 0;
-    font-size: 1.2rem;
-    color: #1f2937;
+    margin: 0 0 0.25rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
   }
 
   .email {
-    color: #6b7280;
+    margin: 0 0 0.45rem;
     font-size: 0.9rem;
-    margin: 0;
+    color: #64748b;
   }
 
   .puntuacio {
+    margin: 0 0 0.9rem;
     font-size: 0.95rem;
-    color: #374151;
-    margin: 0;
-  }
-
-  button {
-    align-self: flex-start;
-    margin-top: auto;
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 6px;
-    background-color: #2563eb;
-    color: #ffffff;
-    cursor: pointer;
-    font-weight: 600;
-
-    &:focus-visible {
-      outline: 3px solid #f59e0b;
-      outline-offset: 2px;
-    }
+    color: #334155;
   }
 }
 
-.capcalera-targeta {
+.accions-targeta {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   align-items: center;
-  font-size: 0.85rem;
-  color: #6b7280;
+
+  .btn-fitxa,
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.48rem 0.95rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .btn-fitxa {
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+
+    &:hover {
+      background: #1d4ed8;
+    }
+  }
+
+  button {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+
+    &:hover {
+      background: #cbd5e1;
+    }
+  }
 }

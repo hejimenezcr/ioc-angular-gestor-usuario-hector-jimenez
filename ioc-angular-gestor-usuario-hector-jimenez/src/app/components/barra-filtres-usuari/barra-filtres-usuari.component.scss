@@ -1,73 +1,119 @@
-.filtres-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    align-items: flex-end;
-    padding: 1.25rem;
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    margin-bottom: 1.5rem;
+:host {
+  display: block;
+  width: 100%;
 }
 
-.camp {
+form {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.5fr) minmax(220px, 1fr) auto;
+  gap: 1.25rem;
+  align-items: start;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+
+  /* Cada bloque contenedor directo (campo de texto, selector de rol y grupo de botones) */
+  > div {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
-    flex: 1;
-    min-width: 220px;
-    
-    label {
-        font-weight: 600;
-        font-size: 0.9rem;
-        color: #334155;
-    }
-    
-    input, select {
-        padding: 0.6rem;
-        border: 2px solid #cbd5e1;
-        border-radius: 6px;
-        font-size: 0.95rem;
-        
-        &:focus-visible {
-            outline: 3px solid #f59e0b;
-            outline-offset: 2px;
-        }
-    }
-}
+    gap: 0.4rem;
+    min-width: 0;
+  }
 
-.text-ajuda {
-    font-size: 0.8rem;
+  /* El último bloque directo (los botones Aplicar / Restablecer) se alinea en fila con los inputs */
+  > div:last-child {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.65rem;
+    padding-top: 1.65rem;
+
+    @media (max-width: 900px) {
+      padding-top: 0.25rem;
+    }
+  }
+
+  label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  input,
+  select {
+    width: 100%;
+    height: 42px;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    color: #0f172a;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &::placeholder {
+      color: #94a3b8;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+  }
+
+  /* Texto de ayuda debajo del input ("Si escribe un texto...") */
+  small,
+  p,
+  span[class*='ajuda'],
+  span[class*='error'] {
+    font-size: 0.82rem;
     color: #64748b;
-}
+    margin: 0.1rem 0 0;
+    line-height: 1.35;
+  }
 
-.text-error {
-    font-size: 0.85rem;
-    color: #dc2626;
-    margin-top: 0.2rem;
-}
+  /* Botones con la misma estética que el resto de la aplicación */
+  button {
+    height: 42px;
+    padding: 0 1.2rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, transform 0.1s ease;
 
-.accions {
-    display: flex;
-    gap: 0.5rem;
-    
-    button {
-        padding: 0.65rem 1.2rem;
-        border: none;
-        border-radius: 6px;
-        background-color: #2563eb;
-        color: white;
-        font-weight: 600;
-        cursor: pointer;
-        
-        &:disabled {
-            background-color: #94a3b8;
-            cursor: not-allowed;
-        }
-        
-        &.btn-secundari {
-            background-color: #e2e8f0;
-            color: #1e293b;
-        }
+    &[type='submit'] {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+
+      &:hover:not(:disabled) {
+        background-color: #1d4ed8;
+      }
+
+      &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
     }
+
+    &[type='button'] {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      border-color: #cbd5e1;
+
+      &:hover {
+        background-color: #cbd5e1;
+      }
+    }
+  }
 }

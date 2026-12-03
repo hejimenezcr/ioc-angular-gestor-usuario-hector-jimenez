@@ -1,0 +1,84 @@
+.panell-admin {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.panell-capcalera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: #fff;
+  padding: 1.25rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+
+  h2 {
+    margin: 0 0 0.25rem;
+  }
+
+  p {
+    margin: 0;
+    color: #4b5563;
+  }
+}
+
+.accions-admin {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.btn-primari {
+  padding: 0.55rem 1rem;
+  background: #1d4ed8;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-sortir {
+  padding: 0.55rem 1rem;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.resum-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.card-metrica {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.25rem;
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    color: #4b5563;
+  }
+
+  .xifra {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #111827;
+  }
+}
+
+.nota-lazy {
+  margin-top: 1.25rem;
+  color: #6b7280;
+  font-size: 0.9rem;
+}

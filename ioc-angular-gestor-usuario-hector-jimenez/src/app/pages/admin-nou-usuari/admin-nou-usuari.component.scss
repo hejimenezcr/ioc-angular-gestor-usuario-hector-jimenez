@@ -1,0 +1,43 @@
+.admin-seccio {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.admin-capcalera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+
+  h2 {
+    margin: 0 0 0.25rem;
+  }
+
+  p {
+    margin: 0;
+    color: #4b5563;
+  }
+}
+
+.subnav-admin {
+  display: flex;
+  gap: 0.75rem;
+
+  a {
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover {
+      background: #dbeafe;
+    }
+  }
+}

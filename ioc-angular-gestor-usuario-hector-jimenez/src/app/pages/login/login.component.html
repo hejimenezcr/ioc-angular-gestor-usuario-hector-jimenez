@@ -1,0 +1,40 @@
+<section class="login-contenidor">
+  <h2>Accés a la zona d'administració</h2>
+  <p class="ajuda">
+    Credencials simulades per a l'avaluació:
+    <strong>{{ authService.CREDENCIALS_DEMO.email }}</strong> /
+    <strong>{{ authService.CREDENCIALS_DEMO.password }}</strong>
+  </p>
+
+  @if (missatgeError()) {
+    <div class="alerta-error" role="alert">
+      {{ missatgeError() }}
+    </div>
+  }
+
+  <form [formGroup]="formulari" (ngSubmit)="iniciarSessio()" novalidate>
+    <div class="camp">
+      <label for="login-email">Correu electrònic</label>
+      <input
+        id="login-email"
+        type="email"
+        formControlName="email"
+        placeholder="admin@ioc.cat"
+        autocomplete="username" />
+    </div>
+
+    <div class="camp">
+      <label for="login-password">Contrasenya</label>
+      <input
+        id="login-password"
+        type="password"
+        formControlName="password"
+        placeholder="••••••••"
+        autocomplete="current-password" />
+    </div>
+
+    <button type="submit" [disabled]="formulari.invalid" class="btn-entrar">
+      Iniciar sessió
+    </button>
+  </form>
+</section>

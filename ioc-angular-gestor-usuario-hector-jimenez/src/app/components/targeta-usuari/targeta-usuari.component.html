@@ -10,7 +10,21 @@
   <p class="email">{{ usuari.email }}</p>
   <p class="puntuacio">Puntuació: <strong>{{ usuari.puntuacio }}/100</strong></p>
 
-  <button type="button" (click)="notificaSeleccio()" [attr.aria-label]="'Veure el detall de ' + usuari.nom">
-    Veure Detall
-  </button>
+  <div class="accions-targeta">
+    <!-- Navegació declarativa cap a la ruta parametritzada /usuaris/:id -->
+    <a
+      [routerLink]="['/usuaris', usuari.id]"
+      class="btn-fitxa"
+      [attr.aria-label]="'Obrir fitxa completa de ' + usuari.nom">
+      Obrir Fitxa
+    </a>
+
+    <!-- Vista ràpida lateral (EAC3) -->
+    <button
+      type="button"
+      (click)="notificaSeleccio()"
+      [attr.aria-label]="'Vista ràpida de ' + usuari.nom">
+      Vista Ràpida
+    </button>
+  </div>
 </article>

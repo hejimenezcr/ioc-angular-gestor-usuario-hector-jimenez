@@ -1,50 +1,51 @@
 <header class="capcalera-principal">
-  <h1>Gestor d'Usuaris (EAC3 - RA3)</h1>
-  <p>Sistema integrat amb HttpClient, RxJS switchMap, Signals i Formularis Reactius</p>
+  <div class="capcalera-superior">
+    <div>
+      <h1>Gestor d'Usuaris (EAC4 - RA4)</h1>
+      <p>Navegació SPA, Protecció de Rutes, Lazy Loading i Optimització</p>
+    </div>
+
+    <!-- Navegació principal amb RouterLink i RouterLinkActive -->
+    <nav class="nav-principal" aria-label="Navegació principal">
+      <a
+        routerLink="/usuaris"
+        routerLinkActive="actiu"
+        [routerLinkActiveOptions]="{ exact: false }">
+        Catàleg d'Usuaris
+      </a>
+
+      <a
+        routerLink="/admin/gestio"
+        routerLinkActive="actiu">
+        Administració
+      </a>
+
+      <a
+        routerLink="/admin/nou"
+        routerLinkActive="actiu">
+        + Nou Usuari
+      </a>
+
+      @if (authService.estaAutenticat()) {
+        <button type="button" class="btn-sessio" (click)="tancarSessio()">
+          Sortir ({{ authService.usuariActual()?.nom }})
+        </button>
+      } @else {
+        <a
+          routerLink="/login"
+          routerLinkActive="actiu"
+          class="enllac-login">
+          Iniciar sessió
+        </a>
+      }
+    </nav>
+  </div>
 </header>
 
+<!-- Fil d'Ariadna (Breadcrumbs) -->
+<app-breadcrumbs />
+
+<!-- Punt de muntatge de les rutes -->
 <main id="contingut-principal" class="layout-principal">
-  <!-- BANNER D'ERROR I BOTÓ REINTENTAR -->
-  @if (usuariService.estat().estat === 'error') {
-    <section class="banner-error" role="alert" aria-live="assertive">
-      <h2>❌ Error en la comunicació amb el servidor</h2>
-      <p>{{ usuariService.estat().error }}</p>
-      <button type="button" (click)="usuariService.reintentar()" class="btn-reintentar">
-        🔄 Reintentar petició
-      </button>
-    </section>
-  }
-
-  <!-- FORMULARI REACTIU -->
-  <section class="zona-filtres">
-    <app-formulari-usuari />
-    <app-barra-filtres-usuari (filtresCanviats)="actualitzaFiltres($event)" />
-  </section>
-
-  <!-- ESTAT CARREGANT -->
-  @if (usuariService.estat().estat === 'carregant') {
-    <section class="estat-carregant" role="status" aria-live="polite">
-      <div class="spinner" aria-hidden="true"></div>
-      <p>Carregant dades des de l'API REST...</p>
-    </section>
-  }
-
-  <!-- ESTAT ÈXIT -->
-  @if (usuariService.estat().estat === 'exit') {
-    <section class="resultats">
-      <h2>
-        Llistat d'Usuaris
-        <span class="comptador">{{ usuariService.estat().usuaris.length }} resultats</span>
-      </h2>
-
-      <app-llista-usuaris
-        [usuaris]="usuariService.estat().usuaris"
-        [usuariSeleccionatId]="usuariSeleccionat?.id"
-        (selecciona)="seleccionaUsuari($event)"
-      />
-    </section>
-  }
-
-  <!-- PANELL DE DETALL -->
-  <app-detall-usuari [usuari]="usuariSeleccionat" (tancar)="tancaDetall()" />
+  <router-outlet />
 </main>

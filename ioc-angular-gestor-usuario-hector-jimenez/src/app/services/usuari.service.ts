@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
-import { Observable, Subject, of, timer } from 'rxjs';
+import { Observable, Subject, of } from 'rxjs';
 import { switchMap, map, catchError, tap, retry } from 'rxjs/operators';
 import { Usuari, UsuariApiResponse, EstatUsuaris, NouUsuari } from '../models/usuari.model';
 import { adaptarUsuariApi, adaptarUsuarisApi } from '../adaptadors/usuari.adaptador';
@@ -24,7 +24,7 @@ export class UsuariService {
   readonly estat = this.estatSignal.asReadonly();
 
   constructor() {
-    // Flux de cerca amb RxJS switchMap
+    // Flux de cerca reactiu amb RxJS switchMap per cancel·lar peticions anteriors obsoletes
     this.criteris$.pipe(
       tap(criteris => {
         this.darrersCriteris = criteris;
@@ -51,6 +51,16 @@ export class UsuariService {
 
   reintentar(): void {
     this.criteris$.next(this.darrersCriteris);
+  }
+
+  /**
+   * [EAC4 - Exercici 2] Obté un usuari concret pel seu identificador des de l'API REST.
+   * Permet carregar directament la vista /usuaris/:id encara que s'entri per URL directa.
+   */
+  obtenirUsuariPerId(id: string): Observable<Usuari> {
+    return this.http.get<UsuariApiResponse>(`${this.apiUrl}/${id}`).pipe(
+      map(adaptarUsuariApi)
+    );
   }
 
   crearUsuari(nou: NouUsuari): Observable<Usuari> {

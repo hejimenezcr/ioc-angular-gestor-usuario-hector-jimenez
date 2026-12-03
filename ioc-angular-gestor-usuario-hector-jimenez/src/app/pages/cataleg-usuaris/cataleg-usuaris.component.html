@@ -1,0 +1,63 @@
+<div class="cataleg-layout">
+  <!-- BANNER D'ERROR I BOTÓ REINTENTAR -->
+  @if (usuariService.estat().estat === 'error') {
+    <section class="banner-error zona-completa" role="alert" aria-live="assertive">
+      <h2>❌ Error en la comunicació amb el servidor</h2>
+      <p>{{ usuariService.estat().error }}</p>
+      <button type="button" (click)="usuariService.reintentar()" class="btn-reintentar">
+        🔄 Reintentar petició
+      </button>
+    </section>
+  }
+
+  <!-- BARRA DE FILTRES (ocupa tot l'ample superior com a Buscardor.png) -->
+  <section class="zona-filtres zona-completa">
+    <app-barra-filtres-usuari (filtresCanviats)="actualitzaFiltres($event)" />
+  </section>
+
+  <!-- COLUMNA ESQUERRA: LLISTAT D'USUARIS -->
+  <section class="columna-llistat">
+    @if (usuariService.estat().estat === 'carregant') {
+      <div class="estat-carregant" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Carregant dades des de l'API REST...</p>
+      </div>
+    }
+
+    @if (usuariService.estat().estat === 'exit') {
+      <div class="resultats">
+        <h2>
+          Llistat d'Usuaris
+          <span class="comptador">{{ usuariService.estat().usuaris.length }} resultats</span>
+        </h2>
+
+        <app-llista-usuaris
+          [usuaris]="usuariService.estat().usuaris"
+          [usuariSeleccionatId]="usuariSeleccionat()?.id"
+          (selecciona)="seleccionaUsuari($event)" />
+      </div>
+    }
+  </section>
+
+  <!-- COLUMNA DRETA: PANELL DE DETALL (Vista Ràpida) -->
+  <aside class="columna-detall">
+    <app-detall-usuari [usuari]="usuariSeleccionat()" (tancar)="tancaDetall()" />
+  </aside>
+
+  <!-- [EAC4 - Exercici 5] Bloc secundari carregat sota demanda amb @defer (on viewport) -->
+  <div class="zona-completa">
+    @defer (on viewport) {
+      <aside class="bloc-secundari-defer" aria-label="Informació i estadístiques del catàleg">
+        <h3>Resum d'optimització i rendiment (Bloc &#64;defer)</h3>
+        <p>
+          Aquest bloc secundari s'ha carregat de manera diferida en entrar al viewport de l'usuari
+          mitjançant la sintaxi nativa <code>&#64;defer (on viewport)</code> d'Angular.
+        </p>
+      </aside>
+    } @placeholder {
+      <div class="defer-placeholder">Desplaça't avall per carregar les estadístiques...</div>
+    } @loading (minimum 200ms) {
+      <div class="defer-loading">Carregant mòdul d'estadístiques...</div>
+    }
+  </div>
+</div>
