@@ -3986,48 +3986,14 @@ export class CatalegUsuarisComponent implements OnInit {
 }
 ```
 
-41. 
-42. 
-43. 
-44. 
-45. 
-46. 
-Crearem el Subcomponent bre amb la següent comanda.
-
-XX. Modificarem el fitxer `models.ts`, documents amb les seves funcinalitats.
-```bash
-# src/main.ts
-import
-```
+41. Per poder dur a terme les proves hem de tindre presents les credencials de mostra.
 
 ```bash
-# 1. Terminal 1: arrancar el servidor JSON REST
-npm run api
-
-# 2. Terminal 2: arrancar Angular en modo desarrollo y verificar en navegador
-ng serve --open
-
-# 3. Generar el build de producción para obtener la tabla de chunks lazy (Ejercicio 4)
-ng build
-
-# 4. Guardar cambios y subir la rama ra4-navegacio a GitHub
-git add .
-git commit -m "feat(ra4): implementar router, guards, lazy loading, preloading i optimitzacions EAC4"
-git push -u origin ra4-navegacio
+email: admin@ioc.cat
+password: ioc2026
 ```
 
-```bash
-readonly CREDENCIALS_DEMO = {
-    email: 'admin@ioc.cat',
-    password: 'ioc2026'
-  };
-```
-
-**AQUII la Parte 4**
-
-///////////////////////////////////////////////////////////////////////////////////////////
-INICIO de reutilizacion
-Per provar les validacions asíncrones i la comunicació HTTP des del `ElementService` una de dues opcions per executar-ho.
+42. Per provar les validacions asíncrones i la comunicació HTTP des del `ElementService` una de dues opcions per executar-ho.
 
 ```bash
 npm run api
@@ -4039,29 +4005,13 @@ o
 npx json-server --watch tools/api/usuaris.json --port 4301
 ```
 
-D'aquesta manera podrà respondre des la [API](http://localhost:4301/usuaris)
-
-Si és necessari actualitzarem els serveis del servidor.
-
-```bash
-npm install -g npm@12.2.2
-```
-
-Amb un altre terminal farem córrer l'aplicatiu.
+43. Amb un altre terminal farem córrer l'aplicatiu.
 
 ```bash
 ng serve --open
 ```
 
-**Validació de les proves**
-
-```bash
-npm test
-```
-
-S'ha executat la suite de proves unitàries del projecte mitjançant l'entorn de proves d'Angular (Vitest). Els 7 fitxers de prova corresponents a l'aplicació principal (`AppComponent`) i a tots els components de la interfície (`BarraFiltresUsuariComponent`, `DetallUsuariComponent`, `EtiquetaRolComponent`, `FormulariUsuariComponent`, `LlistaUsuarisComponent` i `TargetaUsuariComponent`) s'han compilat i superat correctament (`7 passed`), verificant la correcta instanciació i renderització de cada component sense errors d'execució.
-
-**Validació de compilació per a producció**
+44. Validació de compilació per a producció
 
 ```bash
 npm run build
@@ -4069,15 +4019,7 @@ npm run build
 
 S'ha executat la comanda `npm run build` per generar el paquet final de l'aplicació optimitzat per a producció (`dist/`). El compilador d'Angular i TypeScript ha processat tots els components, serveis, adaptadors, validadors i estils sense cap error (`Application bundle generation complete`), confirmant que el tipatge estricte, les dependències i l'empaquetat són completament funcionals i llestos per al desplegament.
 
-Fin de reutilizacion
-///////////////////////////////////////////////////////////////////////////////////////////
-Iniciarem el servei per poder visualitzar el funcionament de l'aplicatiu.
-
-```bash
-ng serve --open
-```
-
-Pujar-lo a GIT les actualitzacions fetes al repositori
+45. Pujar-lo a GIT les actualitzacions fetes al repositori
 
 
 ```bash
@@ -4089,7 +4031,7 @@ git switch ra4-navegacio
 git status
 ```
 
-Pujares les branques creades localment al remot.
+46. Pujares les branques creades localment al remot.
 
 ```bash
 git add .
@@ -4098,7 +4040,7 @@ git push -u origin ra4-navegacio
 # entoria tendira que ir en la resta de  ramas ya que es una continuacion
 ```
 
-Ho podrem verificar de la següent manera.
+47. Ho podrem verificar de la següent manera.
 
 ```bash
 git branch -a
@@ -4215,6 +4157,46 @@ src/app/
 ├── app.config.ts                      [MODIFICADO - Ej. 1, 4] provideRouter + withPreloading(PreloadAllModules)
 └── app.routes.ts                      [MODIFICADO - Ej. 1, 3, 4] Mapa de rutes principal + lazy + comodí **
 ```
+
+DEL EAC4 aqui esta el error para que se queje
+```text
+src/app/
+├── adaptadors/
+│   └── usuari.adaptador.ts            # Normalització de dades externes de l'API REST al model intern
+├── components/
+│   ├── barra-filtres-usuari/          # Formulari reactiu de cerca per text i filtratge per rol
+│   ├── breadcrumbs/                   # Fil d'Ariadna dinàmic basat en l'arbre de rutes actives
+│   ├── detall-usuari/                 # Panell lateral de vista ràpida de l'usuari seleccionat
+│   ├── etiqueta-rol/                  # Etiqueta visual per al rol i estat destacat de l'usuari
+│   ├── formulari-usuari/              # Formulari reactiu d'alta amb validació síncrona i asíncrona
+│   ├── llista-usuaris/                # Llistat optimitzat amb ChangeDetectionStrategy.OnPush i CDK Virtual Scroll
+│   └── targeta-usuari/                # Targeta individual optimitzada amb OnPush i enllaç a /usuaris/:id
+├── guards/
+│   └── auth.guard.ts                  # Guard funcional CanActivateFn que protegeix /admin i passa returnUrl
+├── mocks/
+│   └── dades-usuaris.mock.ts          # Dades simulades de suport
+├── models/
+│   └── usuari.model.ts                # Interfícies i tipus del domini (Usuari, RolUsuari, EstatUsuaris, NouUsuari)
+├── pages/
+│   ├── admin-gestio/                  # Vista protegida /admin/gestio (panell de resum i tancament de sessió)
+│   ├── admin-nou-usuari/              # Vista protegida /admin/nou (alta d'usuari reutilitzant FormulariUsuariComponent)
+│   ├── cataleg-usuaris/               # Vista pública /usuaris (catàleg amb queryParams i bloc @defer)
+│   ├── detall-usuari-page/            # Vista pública /usuaris/:id (detall parametritzat amb pestanyes queryParams)
+│   ├── login/                         # Vista pública /login (autenticació simulada i retorn a returnUrl)
+│   └── admin.routes.ts                # Submapa de rutes lazy de la secció /admin (loadChildren)
+├── services/
+│   ├── auth.service.ts                # Servei d'autenticació simulada amb Signals i sessionStorage
+│   ├── historial-cerques.service.ts   # Persistència de cerques recents a localStorage
+│   └── usuari.service.ts              # Comunicació HTTP REST amb RxJS switchMap i Signals
+├── validacions/
+│   ├── comuns.validators.ts           # Validadors síncrons reutilitzables
+│   ├── index.ts                       # Exportació centralitzada de validadors
+│   └── usuari.validators.ts           # Validador asíncron de disponibilitat de correu electrònic
+├── app.component.ts / .html / .scss   # Component arrel: barra de navegació principal, breadcrumbs i router-outlet
+├── app.config.ts                      # Configuració standalone: HttpClient i provideRouter amb PreloadAllModules
+└── app.routes.ts                      # Mapa principal de rutes, guards, lazy loading i ruta comodí **
+```
+
 
 ------------------------------------------------------
 
